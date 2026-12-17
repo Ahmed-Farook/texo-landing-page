@@ -8,6 +8,53 @@
   }
 }
 
+@layer components {
+  .article {
+    @apply text-base leading-relaxed text-texo-text dark:text-[#CBD8E3];
+  }
+  .article h1 {
+    @apply text-3xl sm:text-5xl font-bold tracking-tight leading-tight text-texo-indigo dark:text-texo-textDark;
+  }
+  .article .article-intro {
+    @apply mt-5 text-lg text-texo-slate dark:text-texo-mutedDark;
+  }
+  .article h2 {
+    @apply mt-12 mb-3 scroll-mt-24 text-2xl font-bold tracking-tight text-texo-indigo dark:text-texo-textDark;
+  }
+  .article p {
+    @apply mt-4;
+  }
+  .article ul,
+  .article ol {
+    @apply mt-4 pl-6 space-y-2 list-disc;
+  }
+  .article ol {
+    @apply list-decimal;
+  }
+  .article a {
+    @apply underline underline-offset-4 text-texo-indigo dark:text-texo-slateDark hover:opacity-80;
+  }
+  .article code {
+    @apply font-mono text-[0.9em] px-1 py-0.5 rounded bg-[#EAE2D2]/70 dark:bg-texo-cardDark break-words;
+  }
+  .article .table-wrap {
+    @apply mt-6 overflow-x-auto rounded-xl border border-texo-border dark:border-texo-borderDark;
+  }
+  .article table {
+    @apply w-full min-w-[36rem] text-left text-sm;
+  }
+  .article th,
+  .article td {
+    @apply p-3 align-top border-b border-texo-border dark:border-texo-borderDark;
+  }
+  .article thead th {
+    @apply bg-[#EAE2D2]/60 dark:bg-texo-cardDark;
+  }
+  .article tbody tr:last-child > * {
+    @apply border-b-0;
+  }
+}
+
 /* Custom subtle scrollbar */
 ::-webkit-scrollbar {
   width: 6px;

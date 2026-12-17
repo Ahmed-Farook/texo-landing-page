@@ -1,10 +1,27 @@
 import React from 'react';
 import { Logo } from './Logo';
 import { GithubIcon } from './Icons';
+import { routes } from '../routes';
 
 export const Footer: React.FC = () => {
   return (
     <footer className="border-t border-[#E6E0D5] dark:border-[#223344] bg-[#FAF6EF]/60 dark:bg-[#101720]/80 py-12 px-4 sm:px-6 transition-colors">
+      <nav
+        aria-label="Guides and comparisons"
+        className="max-w-6xl mx-auto mb-8 flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-3 text-sm font-medium text-[#4C627E] dark:text-[#8AA0B4]"
+      >
+        {routes
+          .filter((r) => r.path !== '/')
+          .map((r) => (
+            <a
+              key={r.path}
+              href={r.path}
+              className="hover:text-[#263950] dark:hover:text-[#E8EEF3] transition-colors"
+            >
+              {r.label}
+            </a>
+          ))}
+      </nav>
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-[#6E7E8E] dark:text-[#8AA0B4]">
         {/* Brand & Open-Source Attribution */}
         <div className="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-4 text-center sm:text-left">
@@ -26,7 +43,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Repository, License & Policy Links */}
-        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+        <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-6 gap-y-2">
           <a
             href="https://github.com/Ahmed-Farook/texo"
             target="_blank"
@@ -45,10 +62,10 @@ export const Footer: React.FC = () => {
             MIT License
           </a>
           <a
-            href="#security"
+            href="/security"
             className="hover:text-[#263950] dark:hover:text-[#E8EEF3] transition-colors"
           >
-            Privacy Policy
+            Security and Privacy
           </a>
           <a
             href="https://github.com/Ahmed-Farook/texo/releases/latest"
@@ -57,6 +74,14 @@ export const Footer: React.FC = () => {
             className="hover:text-[#263950] dark:hover:text-[#E8EEF3] transition-colors"
           >
             Releases
+          </a>
+          <a
+            href="https://github.com/Ahmed-Farook/texo/issues/new?title=How%20I%20heard%20about%20tex%C5%8D"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[#263950] dark:hover:text-[#E8EEF3] transition-colors"
+          >
+            How did you hear about texō?
           </a>
         </div>
       </div>

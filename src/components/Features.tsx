@@ -62,11 +62,15 @@ export const Features: React.FC = () => {
               <Lock size={22} />
             </div>
             <h3 className="text-xl sm:text-2xl font-bold text-[#263950] dark:text-[#E8EEF3]">
-              Zero-Knowledge E2EE
+              Encrypted Before It Syncs
             </h3>
             <p className="text-sm text-[#4C627E] dark:text-[#8AA0B4] leading-relaxed">
-              Your encryption password never touches the server. All note titles, bodies, and tags
-              are encrypted locally on your device with AES-GCM before syncing.
+              Note titles, bodies, drawings, and your folder names are encrypted on your device with
+              AES-256-GCM before syncing.{' '}
+              <a href="/security" className="underline underline-offset-4">
+                See how it works
+              </a>
+              .
             </p>
           </div>
 
@@ -79,7 +83,7 @@ export const Features: React.FC = () => {
               Freehand Drawing &amp; Stylus
             </h3>
             <p className="text-sm text-[#4C627E] dark:text-[#8AA0B4] leading-relaxed">
-              Switch seamlessly to pen mode with customizable stroke widths, color palette, and eraser. Perfect for Apple Pencil, S-Pen, or quick mouse sketches.
+              Switch seamlessly to pen mode with customizable stroke widths, color palette, and eraser. Perfect for a stylus, a finger, or quick mouse sketches.
             </p>
           </div>
 

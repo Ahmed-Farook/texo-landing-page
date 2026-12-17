@@ -1,59 +1,52 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
-import { AppMockup } from './components/AppMockup';
-import { Features } from './components/Features';
-import { PlatformCards } from './components/PlatformCards';
-import { SecuritySection } from './components/SecuritySection';
-import { FAQ } from './components/FAQ';
 import { Footer } from './components/Footer';
+import { HomePage } from './pages/HomePage';
+import { SecurityPage } from './pages/SecurityPage';
+import { ImportPage } from './pages/ImportPage';
+import { InstallPage } from './pages/InstallPage';
+import { AppleNotesPage, ObsidianPage, StandardNotesPage } from './pages/ComparisonPages';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { normalizePath } from './routes';
 
-export const App: React.FC = () => {
-  const [isDark, setIsDark] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    const stored = localStorage.getItem('texo-theme');
-    if (stored) return stored === 'dark';
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-  });
+const pages: Record<string, React.FC> = {
+  '/security': SecurityPage,
+  '/import': ImportPage,
+  '/install': InstallPage,
+  '/vs/apple-notes': AppleNotesPage,
+  '/vs/standard-notes': StandardNotesPage,
+  '/vs/obsidian': ObsidianPage,
+};
 
-  useEffect(() => {
-    if (isDark) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('texo-theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('texo-theme', 'light');
-    }
-  }, [isDark]);
+export const App: React.FC<{ path: string }> = ({ path }) => {
+  // The inline script in index.html sets the class before first paint; mirror it after mount
+  // so the first render matches the prerendered HTML.
+  const [isDark, setIsDark] = useState(false);
+  useEffect(() => setIsDark(document.documentElement.classList.contains('dark')), []);
 
-  const scrollToPlatforms = (targetId: string = 'platforms') => {
-    const el = document.getElementById(targetId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+  const toggleTheme = () => {
+    const next = !isDark;
+    setIsDark(next);
+    document.documentElement.classList.toggle('dark', next);
+    try {
+      localStorage.setItem('texo-theme', next ? 'dark' : 'light');
+    } catch {
+      // Storage can be unavailable in private windows
     }
   };
 
+  const route = normalizePath(path);
+  const Page = pages[route] ?? NotFoundPage;
+
   return (
     <div className="min-h-screen bg-[#F5F0E6] dark:bg-[#131B24] text-[#1C2B36] dark:text-[#E8EEF3] transition-colors duration-300 font-sans flex flex-col">
-      <Navbar
-        isDark={isDark}
-        onToggleTheme={() => setIsDark(!isDark)}
-        onDownloadClick={() => scrollToPlatforms('platforms')}
-      />
-
+      <Navbar isDark={isDark} onToggleTheme={toggleTheme} />
       <main className="flex-1">
-        <Hero onPlatformSelect={() => scrollToPlatforms('platforms')} />
-        <AppMockup isDark={isDark} onToggleTheme={() => setIsDark(!isDark)} />
-        <Features />
-        <PlatformCards id="platforms" />
-        <SecuritySection />
-        <FAQ />
+        {route === '/' ? <HomePage isDark={isDark} onToggleTheme={toggleTheme} /> : <Page />}
       </main>
-
       <Footer />
     </div>
   );
 };
 
 export default App;
-

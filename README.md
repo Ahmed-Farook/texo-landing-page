@@ -5,7 +5,7 @@
 <h3 align="center">texō · Landing page</h3>
 
 <p align="center">
-  <a href="https://texo-landing-page.vercel.app"><strong>Visit landing page ↗</strong></a>
+  <a href="https://gettexo.vercel.app"><strong>Visit landing page ↗</strong></a>
   &nbsp; · &nbsp;
   <a href="https://github.com/Ahmed-Farook/texo">Main app repository ↗</a>
 </p>

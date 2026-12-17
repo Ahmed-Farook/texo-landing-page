@@ -17,7 +17,7 @@ export const SecuritySection: React.FC = () => {
           </h2>
           <p className="text-sm sm:text-base text-[#4C627E] dark:text-[#8AA0B4]">
             Notes often hold your most intimate reflections, financial plans, and creative secrets.
-            texō is built from the ground up with zero-knowledge privacy.
+            texō works without an account, and encrypts notes on your device before they sync.
           </p>
         </div>
 
@@ -32,7 +32,7 @@ export const SecuritySection: React.FC = () => {
             </h3>
             <p className="text-xs sm:text-sm text-[#4C627E] dark:text-[#8AA0B4] leading-relaxed">
               When used without signing in, all notes, folders, and handwritten drawings stay locally
-              on your device and zero data is sent to any server.
+              on your device. Nothing is uploaded unless you sign in or create a share link.
             </p>
           </div>
 
@@ -42,12 +42,21 @@ export const SecuritySection: React.FC = () => {
               <Key size={20} />
             </div>
             <h3 className="text-lg font-bold text-[#263950] dark:text-[#E8EEF3]">
-              Zero-Knowledge Encryption
+              Encrypted Before Sync
             </h3>
             <p className="text-xs sm:text-sm text-[#4C627E] dark:text-[#8AA0B4] leading-relaxed">
               Note titles, rich-text content, handwritten strokes, and custom folder names are
-              encrypted client-side using your passphrase-derived AES-GCM key before leaving your
-              device. Neither Supabase nor the maintainer can read your notes.
+              encrypted on your device with AES-256-GCM, using a key derived from your password with
+              PBKDF2 and SHA-256. The database stores the encrypted text.{' '}
+              <a
+                href="https://github.com/Ahmed-Farook/texo/blob/main/src/utils/crypto.ts"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-4"
+              >
+                Read the encryption code
+              </a>
+              .
             </p>
           </div>
 
@@ -75,7 +84,11 @@ export const SecuritySection: React.FC = () => {
             </h3>
             <p className="text-xs sm:text-sm text-[#4C627E] dark:text-[#8AA0B4] leading-relaxed">
               Cloud sync is completely optional. If you choose to sign in for cross-device sync,
-              authentication is handled via Supabase using only your email address and password.
+              authentication is handled via Supabase using only your email address and password.{' '}
+              <a href="/security" className="underline underline-offset-4">
+                What is encrypted, and what is not
+              </a>
+              .
             </p>
           </div>
 
