@@ -19,13 +19,13 @@ export const PlatformCards: React.FC<PlatformCardsProps> = ({ id = 'platforms' }
   const platforms = [
     {
       name: 'macOS',
-      arch: 'Apple Silicon & Intel',
+      arch: 'Apple Silicon (M1 or later)',
       format: '.dmg',
       tag: 'Desktop',
       icon: AppleLogo,
       url: links.macDmgUrl,
-      requirements: 'macOS Monterey (12.0) or later',
-      badge: 'Native Electron',
+      requirements: 'macOS Ventura (13) or later',
+      badge: 'Electron App',
       primary: true,
     },
     {
@@ -41,19 +41,19 @@ export const PlatformCards: React.FC<PlatformCardsProps> = ({ id = 'platforms' }
     },
     {
       name: 'Android',
-      arch: 'Direct APK package',
+      arch: 'Phones and tablets',
       format: '.apk',
       tag: 'Mobile',
       icon: Smartphone,
       url: links.androidApkUrl,
-      requirements: 'Android 9.0 (Pie) or higher',
-      badge: 'Capacitor Native',
+      requirements: 'Android 7.0 or higher',
+      badge: 'Direct APK',
       primary: false,
     },
     {
       name: 'Web Browser',
       arch: 'Any modern browser',
-      format: 'PWA',
+      format: 'online',
       tag: 'Cloud',
       icon: Globe,
       url: links.webAppUrl,
@@ -74,7 +74,11 @@ export const PlatformCards: React.FC<PlatformCardsProps> = ({ id = 'platforms' }
           Download for your device.
         </h2>
         <p className="text-sm sm:text-base text-[#4C627E] dark:text-[#8AA0B4]">
-          Independent, offline-ready binaries packaged directly from source.
+          Free builds packaged directly from source. Need help? Read the{' '}
+          <a href="/install" className="underline underline-offset-4">
+            install guide for macOS, Windows and Android
+          </a>
+          .
         </p>
       </div>
 

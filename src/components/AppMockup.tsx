@@ -527,9 +527,9 @@ export const AppMockup: React.FC<AppMockupProps> = ({ isDark = false, onToggleTh
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <h4 className="font-semibold text-xs text-white truncate pr-2">
+                    <p className="font-semibold text-xs text-white truncate pr-2">
                       Welcome to texō
-                    </h4>
+                    </p>
                     <Pin size={15} className="fill-white text-white shrink-0" />
                   </div>
                   <p className="text-[11px] text-white/75 truncate leading-relaxed">
@@ -767,13 +767,13 @@ export const AppMockup: React.FC<AppMockupProps> = ({ isDark = false, onToggleTh
                 </div>
 
                 {/* Title */}
-                <h1
+                <p
                   className={`text-xl sm:text-2xl md:text-3xl font-bold tracking-tight ${
                     isDark ? 'text-[#E8EEF3]' : 'text-[#1C2B36]'
                   }`}
                 >
                   Welcome to texō 👋
-                </h1>
+                </p>
 
                 {/* Paragraph 1 */}
                 <p
@@ -797,20 +797,20 @@ export const AppMockup: React.FC<AppMockupProps> = ({ isDark = false, onToggleTh
                   </strong>
                   , works completely offline, and can be synced across all your devices with{' '}
                   <strong className={isDark ? 'text-[#E8EEF3]' : 'text-[#1C2B36]'}>
-                    Zero-Knowledge End-to-End Encryption
+                    on-device encryption
                   </strong>
                   .
                 </p>
 
                 {/* Subtitle with Sparkles */}
                 <div className="flex items-center justify-between gap-2 pt-1">
-                  <h3
+                  <p
                     className={`text-xs sm:text-sm font-bold ${
                       isDark ? 'text-[#E8EEF3]' : 'text-[#1C2B36]'
                     }`}
                   >
                     ✨ A few things to try:
-                  </h3>
+                  </p>
                 </div>
 
                 {/* Interactive Checklists */}

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 
 export const GITHUB_REPO = 'Ahmed-Farook/texo';
-export const CURRENT_RELEASE_VERSION = 'v0.2.88';
+export const CURRENT_RELEASE_VERSION = 'v0.2.91';
 
 export type UserPlatform = 'mac' | 'windows' | 'android' | 'web';
 
@@ -138,18 +138,17 @@ export const fetchLatestRelease = async (): Promise<DownloadInfo> => {
 
 /**
  * Hook providing the latest live release data from GitHub with Stale-While-Revalidate caching.
- * Resolves synchronously to either cached data or fallback, then updates automatically if newer.
+ * Renders the bundled fallback first, then switches to cached or newer data after mount.
  */
 export const useLatestRelease = (): DownloadInfo => {
-  const [release, setRelease] = useState<DownloadInfo>(() => {
-    const cached = getCachedRelease();
-    return cached ? cached.data : getDownloadLinks(CURRENT_RELEASE_VERSION);
-  });
+  // Start from the fallback so the first client render matches the prerendered HTML
+  const [release, setRelease] = useState<DownloadInfo>(() => getDownloadLinks());
 
   useEffect(() => {
     let isMounted = true;
     const cached = getCachedRelease();
     const now = Date.now();
+    if (cached) setRelease(cached.data);
 
     // If cache is fresh (less than REVALIDATE_INTERVAL_MS old), don't spam GitHub API
     if (cached && now - cached.timestamp < REVALIDATE_INTERVAL_MS) {

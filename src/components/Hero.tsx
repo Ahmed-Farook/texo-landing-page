@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ExternalLink,
   ShieldCheck,
@@ -9,14 +9,16 @@ import {
   Globe,
 } from 'lucide-react';
 import { AppleLogo } from './Icons';
-import { detectUserOS, useLatestRelease } from '../utils/releaseLinks';
+import { detectUserOS, useLatestRelease, type UserPlatform } from '../utils/releaseLinks';
 
 interface HeroProps {
   onPlatformSelect: (platform: string) => void;
 }
 
 export const Hero: React.FC<HeroProps> = ({ onPlatformSelect }) => {
-  const userOS = detectUserOS();
+  // Detected after mount so the first render matches the prerendered HTML
+  const [userOS, setUserOS] = useState<UserPlatform>('web');
+  useEffect(() => setUserOS(detectUserOS()), []);
   const links = useLatestRelease();
 
   const getPrimaryAction = () => {
@@ -24,7 +26,7 @@ export const Hero: React.FC<HeroProps> = ({ onPlatformSelect }) => {
       case 'mac':
         return {
           label: 'Download for macOS',
-          sublabel: 'Apple Silicon (M1/M2/M3/M4) • .dmg',
+          sublabel: 'Apple Silicon (M1 or later) • .dmg',
           url: links.macDmgUrl,
           icon: AppleLogo,
         };
@@ -81,14 +83,21 @@ export const Hero: React.FC<HeroProps> = ({ onPlatformSelect }) => {
 
         {/* Main Headline */}
         <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-[#263950] dark:text-[#E8EEF3] leading-[1.08]">
+          <span className="block mb-4 sm:mb-5 text-base sm:text-xl md:text-2xl font-semibold tracking-normal leading-snug">
+            The free, offline-first note-taking app
+          </span>
           One less thing <br />
           <span className="text-[#4C627E] dark:text-[#7EAAD0]">to keep in your head.</span>
         </h1>
 
         {/* Subtitle */}
         <p className="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-[#4C627E] dark:text-[#8AA0B4] leading-relaxed">
-          The calm, distraction-free note app crafted for clarity. 0ms local speed,
-          zero-knowledge encryption, and thoughtful parchment and indigo aesthetics across every device.
+          texō (also written texo) is a calm notes app for macOS, Windows, Android and the web.
+          Write offline without an account, and encrypt your notes on your device before they sync.
+        </p>
+
+        <p className="text-sm sm:text-base font-semibold text-[#263950] dark:text-[#E8EEF3]">
+          100% free and MIT open source. No subscription.
         </p>
 
         {/* CTA Buttons */}
@@ -166,11 +175,11 @@ export const Hero: React.FC<HeroProps> = ({ onPlatformSelect }) => {
           </div>
           <div className="flex items-center space-x-1.5">
             <ShieldCheck size={14} className="text-emerald-500" />
-            <span>End-to-End Encrypted</span>
+            <span>Encrypted Before Sync</span>
           </div>
           <div className="flex items-center space-x-1.5">
             <span className="w-2 h-2 rounded-full bg-[#263950] dark:bg-[#7EAAD0]" />
-            <span>100% Offline First</span>
+            <span>No Account Needed</span>
           </div>
         </div>
       </div>
