@@ -2,15 +2,20 @@ import React from 'react';
 
 const shots = [
   {
-    src: '/screenshots/texo-macos-math-table-checklist.jpg',
+    name: 'texo-macos-math-table-checklist',
     alt: 'texō on macOS showing a physics note with a LaTeX formula, a table of lab readings and a checklist',
     caption: 'A LaTeX formula, a table and a checklist in one note.',
   },
   {
-    src: '/screenshots/texo-macos-freehand-drawing.jpg',
-    alt: 'texō on macOS in Draw mode with a freehand sketch of a desk, and pen, eraser and select tools in the toolbar',
+    name: 'texo-macos-freehand-drawing',
+    alt: 'texō on macOS in Draw mode with a freehand sketch of a tent, pine trees and mountains by a lake, and pen, eraser and select tools in the toolbar',
     caption: 'Draw mode, with pen, eraser, select and stylus-only tools.',
   },
+];
+
+const themes = [
+  { theme: 'light', visibility: 'block dark:hidden' },
+  { theme: 'dark', visibility: 'hidden dark:block' },
 ];
 
 export const Screenshots: React.FC = () => (
@@ -28,17 +33,25 @@ export const Screenshots: React.FC = () => (
     </div>
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
       {shots.map((s) => (
-        <figure key={s.src} className="space-y-3">
-          <a href={s.src} aria-label={`Open full size: ${s.caption}`}>
-            <img
-              src={s.src}
-              alt={s.alt}
-              width={1600}
-              height={1000}
-              loading="lazy"
-              className="w-full h-auto rounded-xl border border-[#E6E0D5] dark:border-[#223344] shadow-soft"
-            />
-          </a>
+        <figure key={s.name} className="space-y-3">
+          {/* Only the image for the active theme is displayed, so the hidden one is never downloaded */}
+          {themes.map(({ theme, visibility }) => (
+            <a
+              key={theme}
+              href={`/screenshots/${s.name}-${theme}.webp`}
+              aria-label={`Open full size: ${s.caption}`}
+              className={visibility}
+            >
+              <img
+                src={`/screenshots/${s.name}-${theme}.webp`}
+                alt={s.alt}
+                width={1600}
+                height={1000}
+                loading="lazy"
+                className="w-full h-auto rounded-xl border border-[#E6E0D5] dark:border-[#223344] shadow-soft"
+              />
+            </a>
+          ))}
           <figcaption className="text-sm text-[#4C627E] dark:text-[#8AA0B4]">{s.caption}</figcaption>
         </figure>
       ))}
