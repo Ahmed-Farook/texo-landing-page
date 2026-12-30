@@ -85,9 +85,9 @@ export const AppMockup: React.FC<AppMockupProps> = ({ isDark = false, onToggleTh
     <section className="max-w-6xl mx-auto px-3 sm:px-6 pb-16 sm:pb-32">
       {/* Phones get the phone app, larger screens the desktop app */}
       <div className="sm:hidden space-y-5">
-        <PhoneDemo isDark={isDark} onToggleTheme={() => onToggleTheme?.()} />
+        <PhoneDemo />
         <p className="text-center text-sm text-[#4C627E] dark:text-[#8AA0B4]">
-          Try it: this is a working demo. What you type here isn&apos;t saved.
+          A preview of texō on your phone. Tap the tabs to look around.
         </p>
       </div>
       <div className="relative hidden sm:block">
