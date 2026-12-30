@@ -18,6 +18,12 @@ export const ImportPage: React.FC = () => (
     </ol>
     <p>Each file becomes one note. Files inside folders in a ZIP are imported without the folders.</p>
 
+    <h2 id="texo-backup">From a texō backup</h2>
+    <p>
+      In Settings, Export all notes saves everything as one file. Import that file the same way to
+      bring your notes back. It never overwrites a note you already have.
+    </p>
+
     <h2 id="apple-notes">From Apple Notes</h2>
     <ol>
       <li>In Notes on your Mac, select a note.</li>
@@ -75,8 +81,8 @@ export const ImportPage: React.FC = () => (
             <td>Nested lists, which become a single level</td>
           </tr>
           <tr>
-            <td>Code blocks, quotes and dividers</td>
-            <td>Links, which stay as plain text</td>
+            <td>Code blocks, quotes, dividers and web links</td>
+            <td>Links between notes, such as <code>[[Note name]]</code></td>
           </tr>
         </tbody>
       </table>

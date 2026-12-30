@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { PhoneDemo } from './PhoneDemo';
 import {
   Folder,
   FolderPlus,
@@ -14,6 +15,8 @@ import {
   List,
   ListOrdered,
   ListTodo,
+  Shapes,
+  History,
   Quote,
   Code,
   Minus,
@@ -39,9 +42,6 @@ interface AppMockupProps {
 }
 
 export const AppMockup: React.FC<AppMockupProps> = ({ isDark = false, onToggleTheme }) => {
-  // Mobile view tab: on small screens, users can flip between Note list and Editor
-  const [mobileTab, setMobileTab] = useState<'editor' | 'list'>('editor');
-
   // Interactive checklist state (completed items move to bottom)
   const [checklist, setChecklist] = useState([
     {
@@ -83,7 +83,14 @@ export const AppMockup: React.FC<AppMockupProps> = ({ isDark = false, onToggleTh
 
   return (
     <section className="max-w-6xl mx-auto px-3 sm:px-6 pb-16 sm:pb-32">
-      <div className="relative">
+      {/* Phones get the phone app, larger screens the desktop app */}
+      <div className="sm:hidden space-y-5">
+        <PhoneDemo isDark={isDark} onToggleTheme={() => onToggleTheme?.()} />
+        <p className="text-center text-sm text-[#4C627E] dark:text-[#8AA0B4]">
+          Try it: this is a working demo. What you type here isn&apos;t saved.
+        </p>
+      </div>
+      <div className="relative hidden sm:block">
         {/* Mockup Window Container - synchronized with site theme */}
         <div
           className={`rounded-2xl sm:rounded-3xl border shadow-xl sm:shadow-2xl overflow-hidden transition-colors duration-300 ${
@@ -148,46 +155,6 @@ export const AppMockup: React.FC<AppMockupProps> = ({ isDark = false, onToggleTh
                   </button>
                 </div>
               </div>
-
-              {/* Mobile View Tab Switcher (Notes vs Editor) */}
-              <div
-                className={`flex sm:hidden items-center p-0.5 rounded-md border text-[11px] font-medium ${
-                  isDark
-                    ? 'border-[#263747] bg-[#101822]'
-                    : 'border-[#DFD3C0] bg-[#FAF5EF]'
-                }`}
-              >
-                <button
-                  type="button"
-                  onClick={() => setMobileTab('editor')}
-                  className={`px-2 py-0.5 rounded transition-colors ${
-                    mobileTab === 'editor'
-                      ? isDark
-                        ? 'bg-[#253D56] text-white shadow-2xs'
-                        : 'bg-[#213A50] text-white shadow-2xs'
-                      : isDark
-                        ? 'text-[#8AA0B4]'
-                        : 'text-[#4C627E]'
-                  }`}
-                >
-                  Editor
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setMobileTab('list')}
-                  className={`px-2 py-0.5 rounded transition-colors ${
-                    mobileTab === 'list'
-                      ? isDark
-                        ? 'bg-[#253D56] text-white shadow-2xs'
-                        : 'bg-[#213A50] text-white shadow-2xs'
-                      : isDark
-                        ? 'text-[#8AA0B4]'
-                        : 'text-[#4C627E]'
-                  }`}
-                >
-                  Notes (1)
-                </button>
-              </div>
             </div>
 
             {/* Center: Brand Glyph + "texō" */}
@@ -238,6 +205,16 @@ export const AppMockup: React.FC<AppMockupProps> = ({ isDark = false, onToggleTh
                 }`}
               >
                 <Share2 size={16} />
+              </button>
+
+              <button
+                type="button"
+                title="Version history"
+                className={`p-1 sm:p-1.5 rounded hover:opacity-80 transition-opacity ${
+                  isDark ? 'text-[#8AA0B4]' : 'text-[#5A6D7E]'
+                }`}
+              >
+                <History size={16} />
               </button>
 
               <button
@@ -345,7 +322,31 @@ export const AppMockup: React.FC<AppMockupProps> = ({ isDark = false, onToggleTh
                           isDark ? 'text-[#6E8092]' : 'text-[#8A9BA8]'
                         }`}
                       >
-                        1
+                        0
+                      </span>
+                    </div>
+
+                    {/* Whiteboards */}
+                    <div
+                      className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs transition-colors ${
+                        isDark
+                          ? 'text-[#CBD8E3] hover:bg-[#16222E]'
+                          : 'text-[#2B3E4F] hover:bg-[#E5DCCB]'
+                      }`}
+                    >
+                      <div className="flex items-center space-x-2 truncate">
+                        <Shapes
+                          size={14}
+                          className={isDark ? 'text-[#6E8092]' : 'text-[#5A6D7E]'}
+                        />
+                        <span className="truncate">Whiteboards</span>
+                      </div>
+                      <span
+                        className={`text-[11px] font-mono ${
+                          isDark ? 'text-[#6E8092]' : 'text-[#8A9BA8]'
+                        }`}
+                      >
+                        0
                       </span>
                     </div>
                   </div>
@@ -454,11 +455,8 @@ export const AppMockup: React.FC<AppMockupProps> = ({ isDark = false, onToggleTh
             </div>
 
             {/* Pane 2: Middle Pane (Notes List - ONLY ONE NOTE) */}
-            {/* On mobile: displayed only when mobileTab === 'list'; on sm+: always displayed */}
             <div
-              className={`${
-                mobileTab === 'list' ? 'col-span-12 flex' : 'hidden'
-              } sm:flex sm:col-span-5 md:col-span-4 border-r flex-col transition-colors select-none ${
+              className={`flex col-span-5 md:col-span-4 border-r flex-col transition-colors select-none ${
                 isDark
                   ? 'bg-[#16202A] border-[#223344]'
                   : 'bg-[#F6EFE4] border-[#DFD3C0]'
@@ -519,8 +517,7 @@ export const AppMockup: React.FC<AppMockupProps> = ({ isDark = false, onToggleTh
 
                 {/* The single pinned note card */}
                 <div
-                  onClick={() => setMobileTab('editor')}
-                  className={`p-3 rounded-xl border text-white shadow-xs cursor-pointer transition-transform active:scale-[0.99] ${
+                  className={`p-3 rounded-xl border text-white shadow-xs ${
                     isDark
                       ? 'bg-[#233853] border-[#2F4A6E]'
                       : 'bg-[#213A50] border-[#1B2F42]'
@@ -540,11 +537,8 @@ export const AppMockup: React.FC<AppMockupProps> = ({ isDark = false, onToggleTh
             </div>
 
             {/* Pane 3: Right Editor Pane */}
-            {/* On mobile: displayed when mobileTab === 'editor'; on sm+: always displayed */}
             <div
-              className={`${
-                mobileTab === 'editor' ? 'col-span-12 flex' : 'hidden'
-              } sm:flex sm:col-span-7 md:col-span-5 flex-col justify-between transition-colors overflow-hidden ${
+              className={`flex col-span-7 md:col-span-5 flex-col justify-between transition-colors overflow-hidden ${
                 isDark ? 'bg-[#121B24]' : 'bg-[#FAF5EF]'
               }`}
             >
