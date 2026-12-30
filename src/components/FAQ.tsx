@@ -31,9 +31,9 @@ const faqs: FAQItem[] = [
     link: { href: '/security#forgotten-password', label: 'More about forgotten passwords' },
   },
   {
-    question: 'Can I import notes from Apple Notes, Notion or Obsidian?',
+    question: 'Can I import notes from Apple Notes, Notion, Obsidian or Evernote?',
     answer:
-      'Yes, as files. Export your notes as Markdown, plain text or HTML, then choose Import Notes in texō. It accepts .md, .txt and .html files, or a .zip of them. Links are kept. Images and tables in Markdown files are not converted.',
+      'Yes, as files. Export your notes from the other app, then choose Import Notes in texō. It accepts Markdown, text, HTML and Evernote files, or a .zip of them, and exports from Google Keep and Standard Notes. Checklists, tables and links are kept, and so are pictures if they are in the .zip.',
     link: { href: '/import', label: 'See the steps for each app' },
   },
   {

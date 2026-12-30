@@ -203,8 +203,8 @@ export const ObsidianPage: React.FC = () => (
     ]}
     switching={
       <p>
-        Compress your vault folder and import the ZIP. Images, tables and links between notes are not
-        converted, so check the <a href="/import#obsidian">steps for Obsidian</a> first.
+        Compress your vault folder and import the ZIP. Pictures, tables and tags come along, but links
+        between notes stay as plain text. See the <a href="/import#obsidian">steps for Obsidian</a>.
       </p>
     }
     sources={[

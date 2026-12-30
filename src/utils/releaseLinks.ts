@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 
 export const GITHUB_REPO = 'Ahmed-Farook/texo';
-export const CURRENT_RELEASE_VERSION = 'v0.4.8';
+/** The newest release when the site was built (vite.config.ts) */
+export const CURRENT_RELEASE_VERSION: string = __LATEST_RELEASE__;
 
 export type UserPlatform = 'mac' | 'windows' | 'android' | 'web';
 
@@ -50,6 +51,18 @@ const getCachedRelease = (): CachedRelease | null => {
     // Ignore storage parse errors
   }
   return null;
+};
+
+const isNewer = (a: string, b: string): boolean => {
+  const [x, y] = [a, b].map((v) => v.replace(/^v/, '').split('.').map(Number));
+  for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
+  return false;
+};
+
+/** What to show without GitHub's answer: the version seen last time, unless the site itself is newer. */
+const getKnownRelease = (): DownloadInfo => {
+  const cached = getCachedRelease();
+  return cached && isNewer(cached.data.version, CURRENT_RELEASE_VERSION) ? cached.data : getDownloadLinks();
 };
 
 const setCachedRelease = (data: DownloadInfo) => {
@@ -131,8 +144,8 @@ export const fetchLatestRelease = async (): Promise<DownloadInfo> => {
     setCachedRelease(releaseInfo);
     return releaseInfo;
   } catch (err) {
-    console.warn('[texō] Could not fetch latest release from GitHub API, using fallback:', err);
-    return getDownloadLinks(CURRENT_RELEASE_VERSION);
+    console.warn('[texō] Could not fetch latest release from GitHub API, using the last known one:', err);
+    return getKnownRelease();
   }
 };
 
@@ -148,10 +161,10 @@ export const useLatestRelease = (): DownloadInfo => {
     let isMounted = true;
     const cached = getCachedRelease();
     const now = Date.now();
-    if (cached) setRelease(cached.data);
+    if (cached) setRelease(getKnownRelease());
 
     // If cache is fresh (less than REVALIDATE_INTERVAL_MS old), don't spam GitHub API
-    if (cached && now - cached.timestamp < REVALIDATE_INTERVAL_MS) {
+    if (cached && now - cached.timestamp < REVALIDATE_INTERVAL_MS && !isNewer(CURRENT_RELEASE_VERSION, cached.data.version)) {
       return;
     }
 
