@@ -36,7 +36,7 @@ export const SecuritySection: React.FC = () => {
             </p>
           </div>
 
-          {/* Item 2: Zero-Knowledge End-to-End Encryption */}
+          {/* Item 2: Encryption */}
           <div className="md:col-span-2 p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-[#FAF6EF] dark:bg-[#1C2733] border border-[#E6E0D5] dark:border-[#223344] space-y-3 shadow-xs">
             <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
               <Key size={20} />
@@ -46,8 +46,8 @@ export const SecuritySection: React.FC = () => {
             </h3>
             <p className="text-xs sm:text-sm text-[#4C627E] dark:text-[#8AA0B4] leading-relaxed">
               Note titles, rich-text content, handwritten strokes, and custom folder names are
-              encrypted on your device with AES-256-GCM, using a key derived from your password with
-              PBKDF2 and SHA-256. The database stores the encrypted text.{' '}
+              encrypted on your device with AES-256-GCM. Your password unlocks the key and stays on your
+              device, for accounts created since v0.4.8. The database stores the encrypted text.{' '}
               <a
                 href="https://github.com/Ahmed-Farook/texo/blob/main/src/utils/crypto.ts"
                 target="_blank"
@@ -84,7 +84,7 @@ export const SecuritySection: React.FC = () => {
             </h3>
             <p className="text-xs sm:text-sm text-[#4C627E] dark:text-[#8AA0B4] leading-relaxed">
               Cloud sync is completely optional. If you choose to sign in for cross-device sync,
-              authentication is handled via Supabase using only your email address and password.{' '}
+              Supabase handles the account, using your email address and a code made from your password.{' '}
               <a href="/security" className="underline underline-offset-4">
                 What is encrypted, and what is not
               </a>
@@ -101,12 +101,12 @@ export const SecuritySection: React.FC = () => {
               Data Export &amp; Deletion
             </h3>
             <p className="text-xs sm:text-sm text-[#4C627E] dark:text-[#8AA0B4] leading-relaxed">
-              You retain full ownership of your data. Export all notes anytime in{' '}
+              Your notes are yours. Save everything as one backup file and bring it back later, or export notes as{' '}
               <code className="font-mono text-[11px]">.pdf</code>,{' '}
               <code className="font-mono text-[11px]">.md</code>,{' '}
-              <code className="font-mono text-[11px]">.txt</code>,{' '}
-              <code className="font-mono text-[11px]">.html</code>, or bulk{' '}
-              <code className="font-mono text-[11px]">.zip</code> format. You can also permanently delete your account and all associated cloud data directly from the app at any time.
+              <code className="font-mono text-[11px]">.txt</code> or{' '}
+              <code className="font-mono text-[11px]">.html</code>. You can also delete your account
+              and its cloud notes from inside the app.
             </p>
           </div>
         </div>

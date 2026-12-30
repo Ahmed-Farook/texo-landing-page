@@ -28,7 +28,7 @@ export const Screenshots: React.FC = () => (
         The real app, on a Mac.
       </h2>
       <p className="text-sm sm:text-base text-[#4C627E] dark:text-[#8AA0B4]">
-        Screenshots of texō v0.2.91 on macOS, with sample notes.
+        Screenshots of texō v0.4.8 on macOS, with sample notes.
       </p>
     </div>
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

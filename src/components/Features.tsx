@@ -8,6 +8,9 @@ import {
   PenTool,
   ListTodo,
   Table,
+  KeyRound,
+  History,
+  Link2,
 } from 'lucide-react';
 import { AppleLogo } from './Icons';
 
@@ -65,8 +68,8 @@ export const Features: React.FC = () => {
               Encrypted Before It Syncs
             </h3>
             <p className="text-sm text-[#4C627E] dark:text-[#8AA0B4] leading-relaxed">
-              Note titles, bodies, drawings, and your folder names are encrypted on your device with
-              AES-256-GCM before syncing.{' '}
+              Note titles, text, drawings and folder names are encrypted on your device with
+              AES-256-GCM. New accounts never send texō their password.{' '}
               <a href="/security" className="underline underline-offset-4">
                 See how it works
               </a>
@@ -80,14 +83,53 @@ export const Features: React.FC = () => {
               <PenTool size={22} />
             </div>
             <h3 className="text-xl sm:text-2xl font-bold text-[#263950] dark:text-[#E8EEF3]">
-              Freehand Drawing &amp; Stylus
+              Drawing &amp; Whiteboards
             </h3>
             <p className="text-sm text-[#4C627E] dark:text-[#8AA0B4] leading-relaxed">
-              Switch seamlessly to pen mode with customizable stroke widths, color palette, and eraser. Perfect for a stylus, a finger, or quick mouse sketches.
+              Sketch inside any note with a stylus, finger or mouse. For bigger ideas, open a whiteboard with shapes, arrows and text on an endless canvas.
             </p>
           </div>
 
-          {/* Bento Card 4: Dedicated Checklists & Mobile Widgets */}
+          {/* Bento Card 4: Locked notes */}
+          <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-[#FAF6EF] dark:bg-[#1C2733] border border-[#E6E0D5] dark:border-[#223344] shadow-soft space-y-4">
+            <div className="w-10 h-10 rounded-2xl bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+              <KeyRound size={22} />
+            </div>
+            <h3 className="text-xl sm:text-2xl font-bold text-[#263950] dark:text-[#E8EEF3]">
+              Locked Notes
+            </h3>
+            <p className="text-sm text-[#4C627E] dark:text-[#8AA0B4] leading-relaxed">
+              Give a private note its own password. It is encrypted with that password on your device and in the cloud. On Android and Mac you can also lock the whole app.
+            </p>
+          </div>
+
+          {/* Bento Card 5: Version history */}
+          <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-[#FAF6EF] dark:bg-[#1C2733] border border-[#E6E0D5] dark:border-[#223344] shadow-soft space-y-4">
+            <div className="w-10 h-10 rounded-2xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+              <History size={22} />
+            </div>
+            <h3 className="text-xl sm:text-2xl font-bold text-[#263950] dark:text-[#E8EEF3]">
+              Version History
+            </h3>
+            <p className="text-sm text-[#4C627E] dark:text-[#8AA0B4] leading-relaxed">
+              Changed your mind? Open an earlier version of a note or whiteboard and restore it. Versions are kept on the device where you made the edits.
+            </p>
+          </div>
+
+          {/* Bento Card 6: Links and sharing */}
+          <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-[#FAF6EF] dark:bg-[#1C2733] border border-[#E6E0D5] dark:border-[#223344] shadow-soft space-y-4">
+            <div className="w-10 h-10 rounded-2xl bg-lime-500/10 text-lime-700 dark:text-lime-400 flex items-center justify-center">
+              <Link2 size={22} />
+            </div>
+            <h3 className="text-xl sm:text-2xl font-bold text-[#263950] dark:text-[#E8EEF3]">
+              Links &amp; Sharing
+            </h3>
+            <p className="text-sm text-[#4C627E] dark:text-[#8AA0B4] leading-relaxed">
+              Add links to notes and checklists, or share a note as a read-only web page. With an account you can update the page or turn the link off at any time.
+            </p>
+          </div>
+
+          {/* Bento Card 7: Dedicated Checklists & Mobile Widgets */}
           <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-[#FAF6EF] dark:bg-[#1C2733] border border-[#E6E0D5] dark:border-[#223344] shadow-soft space-y-4">
             <div className="w-10 h-10 rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
               <ListTodo size={22} />
@@ -100,7 +142,7 @@ export const Features: React.FC = () => {
             </p>
           </div>
 
-          {/* Bento Card 5: Tables & Rich Formatting */}
+          {/* Bento Card 8: Tables & Rich Formatting */}
           <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-[#FAF6EF] dark:bg-[#1C2733] border border-[#E6E0D5] dark:border-[#223344] shadow-soft space-y-4">
             <div className="w-10 h-10 rounded-2xl bg-teal-500/10 text-teal-600 dark:text-teal-400 flex items-center justify-center">
               <Table size={22} />
@@ -113,7 +155,7 @@ export const Features: React.FC = () => {
             </p>
           </div>
 
-          {/* Bento Card 6: Parchment & Indigo Palette */}
+          {/* Bento Card 9: Parchment & Indigo Palette */}
           <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-[#FAF6EF] dark:bg-[#1C2733] border border-[#E6E0D5] dark:border-[#223344] shadow-soft space-y-4">
             <div className="w-10 h-10 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
               <Palette size={22} />
@@ -128,7 +170,7 @@ export const Features: React.FC = () => {
             </p>
           </div>
 
-          {/* Bento Card 7: Apple-Inspired */}
+          {/* Bento Card 10: Apple-Inspired */}
           <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-[#FAF6EF] dark:bg-[#1C2733] border border-[#E6E0D5] dark:border-[#223344] shadow-soft space-y-4">
             <div className="w-10 h-10 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
               <AppleLogo size={22} />
@@ -142,7 +184,7 @@ export const Features: React.FC = () => {
             </p>
           </div>
 
-          {/* Bento Card 8: Soft Delete (Placed to the right of Apple-Inspired to complete the 3x3 grid) */}
+          {/* Bento Card 11: Soft Delete */}
           <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-[#FAF6EF] dark:bg-[#1C2733] border border-[#E6E0D5] dark:border-[#223344] shadow-soft space-y-4">
             <div className="w-10 h-10 rounded-2xl bg-red-500/10 text-red-600 dark:text-red-400 flex items-center justify-center">
               <Trash2 size={22} />

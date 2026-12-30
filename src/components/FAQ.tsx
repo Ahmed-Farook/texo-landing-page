@@ -16,30 +16,35 @@ const faqs: FAQItem[] = [
   {
     question: 'Can I use texō without creating an account?',
     answer:
-      'Yes. Notes are saved on your device as you type, in the local storage of the app or browser. You only need an account to sync between devices. The desktop and Android apps open without a connection. The web app needs one to load.',
+      'Yes. Notes are saved on your device as you type, in the local storage of the app or browser. You only need an account to sync between devices. The desktop and Android apps open without a connection, and so does the web app after your first visit.',
   },
   {
     question: 'How does texō encrypt synced notes?',
     answer:
-      'Your device derives a 256-bit key from your password using PBKDF2 with SHA-256, then encrypts each note with AES-GCM before uploading it. The same password signs you in to Supabase, which handles accounts, so it is sent to Supabase over HTTPS when you sign in.',
+      'Your device encrypts each note with a 256-bit AES-GCM key before uploading it. Your password unlocks that key. For accounts created since v0.4.8, signing in sends a code made from your password, not the password itself. Older accounts switch when the password is changed.',
     link: { href: '/security', label: 'Read what is and is not encrypted' },
   },
   {
     question: 'What happens if I forget my password?',
     answer:
-      'texō cannot recover it. Your password creates the key that decrypts your synced notes, and the app has no password reset today. If one of your devices is still signed in, export your notes from it before you sign out.',
+      'You can reset it by email, but a new password alone does not open your encrypted notes. You also need your recovery key, or a device that is still signed in. Create a recovery key in Settings now and keep it somewhere safe.',
     link: { href: '/security#forgotten-password', label: 'More about forgotten passwords' },
   },
   {
     question: 'Can I import notes from Apple Notes, Notion or Obsidian?',
     answer:
-      'Yes, as files. Export your notes as Markdown, plain text or HTML, then choose Import Notes in texō. It accepts .md, .txt and .html files, or a .zip of them. Images, tables and links in Markdown files are not converted.',
+      'Yes, as files. Export your notes as Markdown, plain text or HTML, then choose Import Notes in texō. It accepts .md, .txt and .html files, or a .zip of them. Links are kept. Images and tables in Markdown files are not converted.',
     link: { href: '/import', label: 'See the steps for each app' },
+  },
+  {
+    question: 'How do I back up my notes?',
+    answer:
+      'Open Settings and choose Export all notes. You get one file that Import Notes can bring back, without overwriting notes you already have. Locked notes stay encrypted in it, but anyone who has the file can read the rest.',
   },
   {
     question: 'Is there a texō app for iPhone, iPad or Linux?',
     answer:
-      'Not yet. On those devices you can use the web app at texo-notes.vercel.app in a browser. The downloadable apps are for macOS, Windows and Android.',
+      'Not yet, but the web app at texo-notes.vercel.app works there and has a phone layout like the Android app. On an iPhone, open it in Safari, tap Share, then Add to Home Screen. The downloadable apps are for macOS, Windows and Android.',
   },
   {
     question: 'What should I do if macOS blocks texō or says it is damaged?',

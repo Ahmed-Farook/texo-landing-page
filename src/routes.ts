@@ -19,7 +19,7 @@ export const routes: RouteMeta[] = [
     description:
       'texō (also written texo) is a free, MIT-licensed note-taking app. Write offline without an account, and sync encrypted notes across macOS, Windows, Android and the web.',
     label: 'Home',
-    updated: '2026-12-17',
+    updated: '2026-12-30',
   },
   {
     path: '/security',
@@ -27,7 +27,7 @@ export const routes: RouteMeta[] = [
     description:
       'What texō encrypts, what it does not, where notes are stored, and what happens if you forget your password. With links to the source code for each claim.',
     label: 'Security and storage',
-    updated: '2026-12-17',
+    updated: '2026-12-30',
   },
   {
     path: '/import',
@@ -35,7 +35,7 @@ export const routes: RouteMeta[] = [
     description:
       'Move your notes into texō with Markdown, plain text, HTML or ZIP files. Steps for Apple Notes, Notion and Obsidian, and what formatting carries over.',
     label: 'Import your notes',
-    updated: '2026-12-17',
+    updated: '2026-12-30',
   },
   {
     path: '/install',
@@ -43,7 +43,7 @@ export const routes: RouteMeta[] = [
     description:
       'System requirements and setup steps for the texō notes app, including Gatekeeper and SmartScreen warnings, plus what to do on iPhone, iPad and Linux.',
     label: 'Install guide',
-    updated: '2026-12-17',
+    updated: '2026-12-30',
   },
   {
     path: '/vs/apple-notes',
@@ -51,7 +51,7 @@ export const routes: RouteMeta[] = [
     description:
       'An honest comparison of texō (texo) and Apple Notes: platforms, price, encryption, import and export, and when Apple Notes is the better choice.',
     label: 'texō vs Apple Notes',
-    updated: '2026-12-17',
+    updated: '2026-12-30',
   },
   {
     path: '/vs/standard-notes',
@@ -59,7 +59,7 @@ export const routes: RouteMeta[] = [
     description:
       'texō (texo) and Standard Notes compared on price, free features, encryption design, audits and platforms, including where Standard Notes wins.',
     label: 'texō vs Standard Notes',
-    updated: '2026-12-17',
+    updated: '2026-12-30',
   },
   {
     path: '/vs/obsidian',
@@ -67,7 +67,7 @@ export const routes: RouteMeta[] = [
     description:
       'texō (texo) and Obsidian compared on price, sync, encryption, file format, plugins and platforms, including where Obsidian wins.',
     label: 'texō vs Obsidian',
-    updated: '2026-12-17',
+    updated: '2026-12-30',
   },
 ];
 

@@ -71,7 +71,7 @@ const Comparison: React.FC<ComparisonProps> = (c) => (
 
 const TEXO_PLATFORMS =
   'macOS (Apple Silicon), Windows, Android and web. No iOS or Linux app.';
-const TEXO_EXPORT = 'PDF, Markdown, plain text, HTML, or a ZIP of several notes';
+const TEXO_EXPORT = 'PDF, Markdown, plain text, HTML, or all notes in one file';
 const TEXO_INSTALL = 'Unsigned downloads, so macOS and Windows show a warning';
 
 export const AppleNotesPage: React.FC = () => (
@@ -84,7 +84,7 @@ export const AppleNotesPage: React.FC = () => (
       ['Platforms', TEXO_PLATFORMS, 'Mac, iPhone and iPad, plus iCloud.com in a browser'],
       [
         'Synced note encryption',
-        'Encrypted on your device with AES-256-GCM. The same password signs you in.',
+        'Encrypted on your device with AES-256-GCM. New accounts never send their password.',
         'Encrypted with keys Apple holds by default. End-to-end if you turn on Advanced Data Protection.',
       ],
       ['Without an account', 'Yes', 'Yes, for notes stored on your Mac'],
@@ -129,11 +129,11 @@ export const StandardNotesPage: React.FC = () => (
       ['Price', 'Free, with no paid plan', 'Free plan. Productivity is $90 a year and Professional is $120 a year.'],
       [
         'Free note types',
-        'Rich text, checklists, tables, code, math and drawings',
+        'Rich text, checklists, tables, code, math, drawings and whiteboards',
         'Plain text. Rich text, Markdown, checklists and spreadsheets need a paid plan.',
       ],
       ['Platforms', TEXO_PLATFORMS, 'macOS, Windows, Linux, iOS, Android and web'],
-      ['Encryption', 'AES-256-GCM, with a PBKDF2 key', 'XChaCha20-Poly1305, with an Argon2 key'],
+      ['Encryption', 'AES-256-GCM, with a PBKDF2 key (600,000 rounds)', 'XChaCha20-Poly1305, with an Argon2 key'],
       ['Independent audit', 'None', 'Several completed'],
       ['Two-factor sign-in', 'No', 'Yes, on the free plan'],
       ['Source code', 'Open source (MIT)', 'Open source'],
@@ -181,10 +181,11 @@ export const ObsidianPage: React.FC = () => (
       ['How notes are stored', 'In the app’s own storage. Export to get files.', 'Markdown files in a folder you control'],
       [
         'Sync encryption',
-        'AES-256-GCM, with a PBKDF2 key. The same password signs you in.',
+        'AES-256-GCM, with a PBKDF2 key. One password signs you in and unlocks your notes.',
         'AES-256-GCM, with a scrypt key. Uses a separate encryption password.',
       ],
-      ['Plugins, graph and canvas', 'No', 'Yes'],
+      ['Plugins and graph view', 'No', 'Yes'],
+      ['Whiteboards', 'Built in', 'Canvas, built in'],
       ['Drawing in a note', 'Built in', 'Through plugins'],
       ['Installing', TEXO_INSTALL, 'App Store, Google Play and desktop installers'],
     ]}
@@ -202,7 +203,7 @@ export const ObsidianPage: React.FC = () => (
     ]}
     switching={
       <p>
-        Compress your vault folder and import the ZIP. Links between notes, images and tables are not
+        Compress your vault folder and import the ZIP. Images, tables and links between notes are not
         converted, so check the <a href="/import#obsidian">steps for Obsidian</a> first.
       </p>
     }

@@ -44,7 +44,7 @@ export const InstallPage: React.FC = () => {
             </tr>
             <tr>
               <td>iPhone, iPad, Linux</td>
-              <td>A modern browser and a connection</td>
+              <td>A modern browser</td>
               <td>
                 <Ext href={links.webAppUrl}>Web app</Ext>
               </td>
@@ -101,9 +101,15 @@ export const InstallPage: React.FC = () => {
       <h2 id="ios-linux">iPhone, iPad and Linux</h2>
       <p>
         There is no texō app for iOS, iPadOS or Linux yet. Use the{' '}
-        <Ext href={links.webAppUrl}>web app</Ext> in your browser. It needs a connection to load, so
-        it is not a full replacement for an offline app.
+        <Ext href={links.webAppUrl}>web app</Ext> in your browser. After the first visit it also opens
+        without a connection. On a phone it has the same layout as the Android app.
       </p>
+      <p>To keep it on your iPhone or iPad like an app:</p>
+      <ol>
+        <li>Open the web app in Safari.</li>
+        <li>Tap Share, then Add to Home Screen.</li>
+        <li>Open texō from its icon.</li>
+      </ol>
     </Article>
   );
 };
