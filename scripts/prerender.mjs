@@ -21,6 +21,36 @@ if (!HEAD.test(template) || !template.includes(ROOT)) {
 const esc = (s) =>
   s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+// Tells search engines the site's name and what the app is. Home page only.
+const WEB_APP_URL = 'https://texo-notes.vercel.app/';
+const structuredData = (description) => ({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      name: 'texō Notes',
+      alternateName: ['texō', 'texo', 'Texo Notes'],
+      url: `${SITE_URL}/`,
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${SITE_URL}/#app`,
+      name: 'texō Notes',
+      alternateName: ['texō', 'texo', 'Texo Notes'],
+      description,
+      url: `${SITE_URL}/`,
+      image: `${SITE_URL}/logo-512.png`,
+      applicationCategory: 'ProductivityApplication',
+      operatingSystem: 'macOS, Windows, Android, Web',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+      license: 'https://github.com/Ahmed-Farook/texo/blob/main/LICENSE',
+      sameAs: [WEB_APP_URL, 'https://github.com/Ahmed-Farook/texo'],
+    },
+  ],
+});
+
 const head = ({ path: route, title, description }) => {
   const url = SITE_URL + route;
   const image = `${SITE_URL}/og-image.jpg`;
@@ -29,7 +59,7 @@ const head = ({ path: route, title, description }) => {
     `<meta name="description" content="${esc(description)}" />`,
     `<link rel="canonical" href="${url}" />`,
     `<meta property="og:type" content="website" />`,
-    `<meta property="og:site_name" content="texō (texo)" />`,
+    `<meta property="og:site_name" content="texō Notes" />`,
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:title" content="${esc(title)}" />`,
     `<meta property="og:description" content="${esc(description)}" />`,
@@ -38,6 +68,9 @@ const head = ({ path: route, title, description }) => {
     `<meta property="og:image:height" content="630" />`,
     `<meta property="og:image:alt" content="texō, the free, offline-first note-taking app" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
+    ...(route === '/'
+      ? [`<script type="application/ld+json">${JSON.stringify(structuredData(description)).replace(/</g, '\\u003c')}</script>`]
+      : []),
   ].join('\n    ');
 };
 

@@ -84,7 +84,7 @@ export const Hero: React.FC<HeroProps> = ({ onPlatformSelect }) => {
         {/* Main Headline */}
         <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-[#263950] dark:text-[#E8EEF3] leading-[1.08]">
           <span className="block mb-4 sm:mb-5 text-base sm:text-xl md:text-2xl font-semibold tracking-normal leading-snug">
-            The free, offline-first note-taking app
+            texō Notes: the free, offline-first note-taking app
           </span>
           One less thing <br />
           <span className="text-[#4C627E] dark:text-[#7EAAD0]">to keep in your head.</span>
@@ -92,7 +92,7 @@ export const Hero: React.FC<HeroProps> = ({ onPlatformSelect }) => {
 
         {/* Subtitle */}
         <p className="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-[#4C627E] dark:text-[#8AA0B4] leading-relaxed">
-          texō (also written texo) is a calm notes app for macOS, Windows, Android and the web.
+          texō Notes (also written texo) is a calm notes app for macOS, Windows, Android and the web.
           Write offline without an account, and encrypt your notes on your device before they sync.
         </p>
 

@@ -9,9 +9,19 @@ interface FAQItem {
 
 const faqs: FAQItem[] = [
   {
+    question: 'What is texō Notes?',
+    answer:
+      'texō Notes, also written texo, is a free, open-source app for notes, checklists and whiteboards. It runs on macOS, Windows, Android and the web. You can write offline without an account, or sign in to sync encrypted notes between devices.',
+  },
+  {
     question: 'Is texō really free and open source?',
     answer:
       'Yes. texō is free, has no subscription, and is open source under the MIT License. The source code for the web app, the desktop apps and the Android app is public on GitHub.',
+  },
+  {
+    question: 'Is texō the same app as Texo from heytexo.com?',
+    answer:
+      'No. They are separate, unrelated apps with similar names. Texo from heytexo.com is a notebook for students with AI agents. texō, with a line over the o, is a free notes app, and its official sites are gettexo.vercel.app and texo-notes.vercel.app.',
   },
   {
     question: 'Can I use texō without creating an account?',
