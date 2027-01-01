@@ -15,11 +15,11 @@ export interface RouteMeta {
 export const routes: RouteMeta[] = [
   {
     path: '/',
-    title: 'texō — Free, Offline-First & Encrypted Note-Taking App (macOS, Windows, Android, Web)',
+    title: 'texō Notes: Free Offline Notes App for Mac, Windows & Android',
     description:
-      'texō (also written texo) is a free, MIT-licensed note-taking app. Write offline without an account, and sync encrypted notes across macOS, Windows, Android and the web.',
+      'texō Notes (texo) is a free, open-source notes app. Write offline without an account, and sync encrypted notes across macOS, Windows, Android and the web.',
     label: 'Home',
-    updated: '2026-12-30',
+    updated: '2027-01-01',
   },
   {
     path: '/security',
