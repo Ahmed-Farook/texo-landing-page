@@ -1,262 +1,287 @@
 import React, { useState } from 'react';
-import {
-  ChevronRight,
-  CloudOff,
-  FileText,
-  Folder,
-  FolderPlus,
-  ListTodo,
-  MoreHorizontal,
-  Pin,
-  Plus,
-  Search,
-  Settings,
-  Shapes,
-  Trash2,
-} from 'lucide-react';
+import { Check, ChevronRight, Folder, FolderPlus, MoreHorizontal, Plus, Search, Settings, Trash2 } from 'lucide-react';
+import { sections, SectionId } from './appIcons';
 
 /**
- * How texō looks on a phone. Only the tabs work; the rest is a picture of the app.
- * The markup is copied from the app (src/components/Mobile and NotesList), so keep the two alike.
+ * How texō looks on a phone. The tabs work and the groceries can be ticked; the rest is a picture of the app.
+ * The markup is copied from the app (src/components/Mobile), so keep the two alike.
  */
 
-type Tab = 'notes' | 'checklists' | 'whiteboards' | 'folders';
-interface Row {
-  title: string;
-  time: string;
-  preview: string;
-  isPinned?: boolean;
-}
+const ink = 'text-[#1C2B36] dark:text-[#E8EEF3]';
+const muted = 'text-[#4F6275] dark:text-[#9DB0C2]';
+const card = 'bg-[#FDFAF4] dark:bg-[#1B2632]';
+const lifted = 'bg-[#213A50] dark:bg-[#2C4A66] text-white';
+const onLifted = 'text-[#C3D2DF]';
+const group = `rounded-[22px] overflow-hidden ${card}`;
+const row = 'min-h-[64px] px-3.5 py-3 border-b last:border-b-0 border-[#E6DCCB] dark:border-[#2A3846]';
+const shadow = 'shadow-[0_8px_24px_rgba(60,45,20,0.16)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.45)]';
 
-const pages: Record<Exclude<Tab, 'folders'>, { title: string; count: string; groups: [string, Row[]][] }> = {
-  notes: {
-    title: 'Notes',
-    count: '4 notes',
-    groups: [
-      ['Pinned', [{ title: 'Welcome to texō 👋', time: '10:24 AM', preview: 'Notes, checklists and…', isPinned: true }]],
-      ['Today', [{ title: 'Weekend trip', time: '9:10 AM', preview: 'Train leaves at 08:40 from…' }]],
-      [
-        'Yesterday',
-        [
-          { title: 'Reading list', time: 'Yesterday', preview: 'Books to pick up from the…' },
-          { title: 'Monday meeting', time: 'Yesterday', preview: 'Show the new sketches. Ask about…' },
-        ],
-      ],
-    ],
-  },
-  checklists: {
-    title: 'Checklists',
-    count: '2 checklists',
-    groups: [
-      ['Today', [{ title: 'Groceries', time: '8:02 AM', preview: '✓ 1/4 completed' }]],
-      ['Yesterday', [{ title: 'Packing', time: 'Yesterday', preview: '✓ 2/3 completed' }]],
-    ],
-  },
-  whiteboards: {
-    title: 'Whiteboards',
-    count: '2 whiteboards',
-    groups: [
-      ['Today', [{ title: 'App flow', time: '9:41 AM', preview: 'Drawing' }]],
-      ['Yesterday', [{ title: 'Garden plan', time: 'Yesterday', preview: 'Drawing' }]],
-    ],
-  },
-};
-const folders = ['Work & Projects', 'Personal & Ideas'];
-
-// Solid versions of the tab icons, with details cut out in the bar's own color
-const cutout = 'fill-none stroke-[#F7F2EA] dark:stroke-[#131B24]';
-const Solid: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <svg
-    width={22}
-    height={22}
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    stroke="currentColor"
-    strokeWidth={2}
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    {children}
-  </svg>
-);
-const tabs = [
-  {
-    id: 'notes',
-    label: 'Notes',
-    Icon: FileText,
-    active: (
-      <Solid>
-        <path d="M6 2h8.5L20 7.5V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" />
-        <path className={cutout} d="M8 9h3M8 13h8M8 17h8" />
-      </Solid>
-    ),
-  },
-  {
-    id: 'checklists',
-    label: 'Checklists',
-    Icon: ListTodo,
-    active: (
-      <Solid>
-        <rect x="3" y="4" width="7" height="7" rx="1.5" />
-        <rect x="3" y="14" width="7" height="7" rx="1.5" />
-        <path className={cutout} strokeWidth={1.75} d="m4.6 17.6 1.4 1.4 2.5-2.7" />
-        <path strokeWidth={2.75} d="M14.5 7.5H21M14.5 17.5H21" />
-      </Solid>
-    ),
-  },
-  { id: 'whiteboards', label: 'Whiteboards', Icon: Shapes, active: <Shapes size={22} fill="currentColor" /> },
-  { id: 'folders', label: 'Folders', Icon: Folder, active: <Folder size={22} fill="currentColor" /> },
-] as const;
-
-const muted = 'text-[#5A6E82] dark:text-[#8AA0B4]';
-const accent = 'text-[#213A50] dark:text-[#7EAAD0]';
-const card =
-  'rounded-xl overflow-hidden border border-[#DFD3C0] dark:border-[#263747] bg-[#EFE7D8]/60 dark:bg-[#1C2733]/70 divide-y divide-[#DFD3C0]/70 dark:divide-[#263747]';
-const folderRow = 'w-full min-h-[52px] pl-3.5 flex items-center gap-3 text-sm';
-const folderIcon = `w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[#CDDBE6] dark:bg-[#203448] ${accent}`;
-const headerIcon = `w-10 h-10 flex items-center justify-center ${muted}`;
-
-const Header: React.FC<{ title: string; count?: string }> = ({ title, count }) => (
-  <div className="px-4 pt-3 pb-2 min-h-[60px] flex items-center justify-between gap-3 shrink-0">
-    <div className="min-w-0">
-      <p className="text-2xl leading-tight font-bold tracking-tight truncate">{title}</p>
-      {count && <p className={`text-xs ${muted}`}>{count}</p>}
-    </div>
-    <div className="flex items-center gap-1 shrink-0">
-      <span className={`h-10 px-3 flex items-center text-sm font-semibold ${accent}`}>Select</span>
-      {count && (
-        <span className={headerIcon}>
-          <CloudOff size={21} />
-        </span>
-      )}
-      <span className={`${headerIcon} -mr-2`}>
-        <Settings size={21} />
-      </span>
-    </div>
-  </div>
-);
-
-const NoteRow: React.FC<{ row: Row; isBoard: boolean }> = ({ row, isBoard }) => (
-  <div className="px-2 py-2.5 border border-transparent">
-    <div className="flex items-center justify-between mb-[7px]">
-      <div className="flex items-center space-x-1.5 min-w-0 pr-2">
-        {isBoard && <Shapes size={13} className="shrink-0 opacity-70" />}
-        <p className="font-semibold text-sm leading-5 truncate">{row.title}</p>
+const Page: React.FC<{ title: string; subtitle: string; children: React.ReactNode }> = ({ title, subtitle, children }) => (
+  <div className="px-4 pt-4 space-y-[22px]">
+    <div className="flex items-start justify-between gap-3">
+      <div className="min-w-0 text-[31px] leading-[37px] tracking-[-0.02em]">
+        <p className="truncate">{title}</p>
+        <p className="font-light truncate text-[#6E7B88] dark:text-[#8195A8]">{subtitle}</p>
       </div>
-      <div className="flex items-center space-x-1 shrink-0">
-        {row.isPinned && (
-          <span className={`p-1 ${accent}`}>
-            <Pin size={15} fill="currentColor" />
+      <div className="flex items-center gap-2 shrink-0">
+        {[Search, Settings].map((Icon, i) => (
+          <span key={i} className={`w-11 h-11 rounded-full flex items-center justify-center ${card}`}>
+            <Icon size={20} strokeWidth={1.8} />
           </span>
-        )}
-        <span className={`pl-1 text-xs whitespace-nowrap ${muted}`}>{row.time}</span>
+        ))}
       </div>
     </div>
-    <p className="text-xs truncate text-[#485B6D] dark:text-[#A0B5C8]">{row.preview}</p>
+    {children}
   </div>
 );
+
+const Group: React.FC<{ title: string; canSelect?: boolean; children: React.ReactNode }> = ({ title, canSelect, children }) => (
+  <div className="space-y-2.5">
+    <div className="px-1 flex items-center justify-between">
+      <p className="text-sm leading-[18px] font-semibold">{title}</p>
+      {canSelect && <span className={`pr-1 text-[13px] leading-[18px] font-medium ${muted}`}>Select</span>}
+    </div>
+    {children}
+  </div>
+);
+
+const Row: React.FC<{ title: string; side: string; text: string; icon?: React.ReactNode }> = ({ title, side, text, icon }) => (
+  <div className={`${row} flex items-center gap-3`}>
+    {icon}
+    <div className="flex-1 min-w-0 space-y-[3px]">
+      <div className="flex items-center justify-between gap-2.5">
+        <p className="truncate text-[15px] leading-5 font-semibold">{title}</p>
+        <span className={`shrink-0 text-xs ${muted}`}>{side}</span>
+      </div>
+      <p className={`truncate text-[13px] leading-[18px] ${muted}`}>{text}</p>
+    </div>
+  </div>
+);
+
+const PinnedCard: React.FC<{ title: string; text: string; side: string; isFirst?: boolean }> = ({ title, text, side, isFirst }) => (
+  <div className={`flex-1 min-w-0 h-[122px] p-3.5 rounded-[22px] flex flex-col gap-1 ${isFirst ? lifted : card}`}>
+    <p className="truncate text-[15px] leading-[19px] font-semibold">{title}</p>
+    <p className={`line-clamp-2 text-[13px] leading-[18px] ${isFirst ? onLifted : muted}`}>{text}</p>
+    <p className={`mt-auto truncate text-xs ${isFirst ? onLifted : muted}`}>{side}</p>
+  </div>
+);
+
+const Ring: React.FC<{ done: number; total: number }> = ({ done, total }) => {
+  const length = 2 * Math.PI * 15;
+  return (
+    <svg width={40} height={40} viewBox="0 0 40 40" fill="none" strokeWidth="4" aria-hidden="true" className="shrink-0">
+      <circle cx="20" cy="20" r="15" className="stroke-[#E6DCCB] dark:stroke-[#2A3846]" />
+      <circle
+        cx="20"
+        cy="20"
+        r="15"
+        strokeLinecap="round"
+        strokeDasharray={`${(length * done) / total} ${length}`}
+        transform="rotate(-90 20 20)"
+        className="stroke-[#213A50] dark:stroke-[#A8CEF0]"
+      />
+    </svg>
+  );
+};
+
+const BoardTile: React.FC<{ title: string; side: string; children: React.ReactNode }> = ({ title, side, children }) => (
+  <div className={`min-w-0 p-2 pb-3.5 rounded-[24px] ${card}`}>
+    <div className="aspect-[4/3] rounded-[17px] overflow-hidden bg-[#F4EDE0] dark:bg-[#141D27]">
+      <svg
+        viewBox="0 0 160 120"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        className="w-full h-full"
+      >
+        {children}
+      </svg>
+    </div>
+    <div className="pt-2.5 px-1.5">
+      <p className="truncate text-[15px] leading-5 font-semibold">{title}</p>
+      <p className={`mt-0.5 text-xs leading-4 ${muted}`}>{side}</p>
+    </div>
+  </div>
+);
+const label = { stroke: 'none', fill: 'currentColor', fontSize: 9 };
 
 export const PhoneDemo: React.FC = () => {
-  const [tab, setTab] = useState<Tab>('notes');
-
-  const tabButton = ({ id, label, Icon, active }: (typeof tabs)[number]) => (
-    <button
-      key={id}
-      type="button"
-      aria-pressed={tab === id}
-      onClick={() => setTab(id)}
-      className={`h-full flex flex-col items-center justify-center gap-0.5 transition-colors touch-manipulation ${
-        tab === id ? 'text-[#213A50] dark:text-[#A8CEF0]' : muted
-      }`}
-    >
-      <span className="h-7 flex items-center justify-center">
-        {tab === id ? active : <Icon size={22} strokeWidth={1.9} />}
-      </span>
-      <span className={`text-[11px] leading-none ${tab === id ? 'font-semibold' : 'font-medium'}`}>{label}</span>
-    </button>
-  );
+  const [tab, setTab] = useState<SectionId>('notes');
+  const [tasks, setTasks] = useState([
+    { text: 'Lemons and basil', isDone: false },
+    { text: 'Oat milk', isDone: false },
+    { text: 'Coffee beans', isDone: false },
+    { text: 'Eggs', isDone: true },
+  ]);
+  const left = tasks.filter((t) => !t.isDone).length;
 
   return (
     <div
       role="group"
       aria-label="Preview of the texō phone app"
       // The app's own size, made smaller as a whole on narrow phones
-      className="mx-auto w-[350px] max-[373px]:[zoom:0.95] max-[355px]:[zoom:0.84] rounded-[2.75rem] p-2.5 bg-[#1C2B36] dark:bg-[#2A3E52] shadow-elevation select-none cursor-default"
+      className="mx-auto w-[372px] max-[395px]:[zoom:0.94] max-[373px]:[zoom:0.89] max-[355px]:[zoom:0.79] rounded-[2.9rem] p-2.5 bg-[#1C2B36] dark:bg-[#2A3E52] shadow-elevation select-none cursor-default"
     >
-      <div className="h-[620px] rounded-[2.2rem] overflow-hidden flex flex-col bg-[#F6EFE4] dark:bg-[#16202A] text-[#1C2B36] dark:text-[#E8EEF3]">
-        <div className="flex-1 min-h-0 flex flex-col">
-          {tab === 'folders' ? (
-            <>
-              <Header title="Folders" />
-              <div className="px-4 pt-1 space-y-4">
-                <div className={card}>
-                  {folders.map((name) => (
-                    <div key={name}>
-                      <div className={folderRow}>
-                        <span className={folderIcon}>
-                          <Folder size={18} fill="currentColor" />
-                        </span>
-                        <span className="flex-1 truncate font-medium">{name}</span>
-                        <span className={muted}>1</span>
-                        <span className={`w-12 -ml-3 flex justify-center ${muted}`}>
-                          <MoreHorizontal size={19} />
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                  <div className={`${folderRow} pr-3.5 font-semibold ${accent}`}>
-                    <span className={folderIcon}>
-                      <FolderPlus size={18} />
-                    </span>
-                    New folder
+      <div className={`relative h-[640px] rounded-[2.3rem] overflow-hidden bg-[#EFE7D8] dark:bg-[#101720] ${ink}`}>
+        {tab === 'notes' && (
+          <Page title="Notes" subtitle="4 edited today">
+            <Group title="Pinned" canSelect>
+              <div className="flex gap-2.5">
+                <PinnedCard isFirst title="Welcome to texō" text="Notes, checklists and sketches…" side="10:24 AM" />
+                <PinnedCard title="Trip to Kyoto" text="Trains, temples, two free days…" side="Work & Projects" />
+              </div>
+            </Group>
+            <Group title="Today">
+              <div className={group}>
+                <Row title="Kitchen layout" side="9:48 AM" text="Sink under the window" />
+                <Row title="Monday meeting" side="9:10 AM" text="Show the new sketches…" />
+              </div>
+            </Group>
+            <Group title="Yesterday">
+              <div className={group}>
+                <Row title="Reading list" side="Yesterday" text="Books to pick up from the…" />
+                <Row title="Lemon pasta" side="Yesterday" text="Zest first, then the butter" />
+              </div>
+            </Group>
+          </Page>
+        )}
+
+        {tab === 'checklists' && (
+          <Page title="Checklists" subtitle={`${left + 4} tasks left`}>
+            <div className={`rounded-[26px] px-4 pt-[18px] pb-2 ${lifted}`}>
+              <div className="px-0.5 space-y-3">
+                <div className="flex items-end justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className={`text-[13px] leading-[18px] ${onLifted}`}>Last used</p>
+                    <p className="truncate text-[21px] leading-[27px] font-medium">Weekend groceries</p>
                   </div>
+                  <p className="shrink-0 text-[27px] leading-[30px] font-light">
+                    {left}
+                    <span className={`text-[13px] font-normal ${onLifted}`}> left</span>
+                  </p>
                 </div>
-                <div className={card}>
-                  <div className={`${folderRow} pr-3.5`}>
-                    <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-red-500/15 text-red-700 dark:text-red-400">
-                      <Trash2 size={18} />
-                    </span>
-                    <span className="flex-1 font-medium">Recently Deleted</span>
-                    <span className={muted}>0</span>
-                    <ChevronRight size={17} className="text-[#8A9BA8] dark:text-[#6E8092]" />
-                  </div>
+                <div className="h-1.5 rounded-full overflow-hidden bg-white/20">
+                  <div
+                    className="h-full rounded-full bg-white transition-[width] duration-200"
+                    style={{ width: `${((tasks.length - left) / tasks.length) * 100}%` }}
+                  />
                 </div>
               </div>
-            </>
-          ) : (
-            <>
-              <Header title={pages[tab].title} count={pages[tab].count} />
-              <div className="px-4 pt-1 pb-3">
-                <div className="h-11 pl-3 flex items-center gap-[11px] text-base rounded-xl bg-[#EFE7D8]/80 dark:bg-[#1C2733] border border-[#DFD3C0]/70 dark:border-[#223344]">
-                  <Search size={17} className={muted} />
-                  <span className="text-[#5A6E82]/75 dark:text-[#8AA0B4]/70">Search all notes...</span>
-                </div>
-              </div>
-              <div className="px-2 pt-2 space-y-4">
-                {pages[tab].groups.map(([name, rows]) => (
-                  <div key={name} className="space-y-1">
-                    <p className={`px-2 text-[11px] leading-4 font-medium uppercase tracking-wider ${muted}`}>{name}</p>
-                    <div>
-                      {rows.map((row) => (
-                        <NoteRow key={row.title} row={row} isBoard={tab === 'whiteboards'} />
-                      ))}
-                    </div>
-                  </div>
+              <div className="pt-2">
+                {tasks.map((task, i) => (
+                  <button
+                    key={task.text}
+                    type="button"
+                    role="checkbox"
+                    aria-checked={task.isDone}
+                    onClick={() => setTasks((all) => all.map((t, j) => (j === i ? { ...t, isDone: !t.isDone } : t)))}
+                    className="w-full min-h-[46px] py-1.5 px-0.5 flex items-center gap-3 text-left text-[15px] leading-5 touch-manipulation"
+                  >
+                    <span
+                      className={`w-6 h-6 shrink-0 rounded-full border-[1.8px] flex items-center justify-center text-[#213A50] ${
+                        task.isDone ? 'bg-white border-white' : 'border-[#C3D2DF]'
+                      }`}
+                    >
+                      {task.isDone && <Check size={14} strokeWidth={3} />}
+                    </span>
+                    <span className={task.isDone ? `line-through ${onLifted}` : ''}>{task.text}</span>
+                  </button>
                 ))}
               </div>
-            </>
-          )}
-        </div>
+            </div>
+            <Group title="Other lists" canSelect>
+              <div className={group}>
+                <Row title="Moving out" side="2 of 3" text="Next: Book the van" icon={<Ring done={2} total={3} />} />
+                <Row title="Kyoto packing" side="1 of 4" text="Next: Plug adapter" icon={<Ring done={1} total={4} />} />
+              </div>
+            </Group>
+          </Page>
+        )}
 
-        <div className="h-16 shrink-0 grid grid-cols-5 items-center px-1 border-t border-[#DFD3C0] dark:border-[#223344] bg-[#F7F2EA] dark:bg-[#131B24]">
-          {tabs.slice(0, 2).map(tabButton)}
-          <div className="flex justify-center">
-            <span className="w-[52px] h-[52px] rounded-full bg-[#213A50] dark:bg-[#345A7D] text-white shadow-md flex items-center justify-center">
-              <Plus size={26} />
-            </span>
+        {tab === 'whiteboards' && (
+          <Page title="Whiteboards" subtitle="2 boards">
+            <Group title="Recent" canSelect>
+              <div className="grid grid-cols-2 gap-2.5">
+                <BoardTile title="App flow" side="9:41 AM">
+                  <rect x="16" y="20" width="46" height="24" rx="5" />
+                  <rect x="98" y="20" width="46" height="24" rx="5" />
+                  <path d="M62 32h34m-6-4 6 4-6 4M121 44v24m-4-6 4 6 4-6" />
+                  <path className="stroke-[#1971C2] dark:stroke-[#7EB6EC]" d="m121 70 22 15-22 15-22-15Z" />
+                  <path className="stroke-[#E03131] dark:stroke-[#FF9A9A]" d="M18 84c7-12 12 10 19 0s12 10 19 0 9 4 12 0" />
+                  <text x="28" y="35" {...label}>Start</text>
+                  <text x="111" y="35" {...label}>Note</text>
+                </BoardTile>
+                <BoardTile title="Garden plan" side="Yesterday">
+                  <rect x="18" y="16" width="124" height="88" />
+                  <path d="M18 62h48M66 62v42" />
+                  <circle cx="108" cy="42" r="15" className="stroke-[#2F9E44] fill-[#B2F2BB] dark:stroke-[#7FD893] dark:fill-[#1F4A2B]" />
+                  <circle cx="86" cy="78" r="8" className="stroke-[#2F9E44] fill-[#B2F2BB] dark:stroke-[#7FD893] dark:fill-[#1F4A2B]" />
+                  <text x="26" y="87" {...label}>Shed</text>
+                </BoardTile>
+              </div>
+            </Group>
+          </Page>
+        )}
+
+        {tab === 'folders' && (
+          <Page title="Folders" subtitle="2 folders">
+            <Group title="Your folders" canSelect>
+              <div className="grid grid-cols-2 gap-2.5">
+                {['Work & Projects', 'Personal & Ideas'].map((name, i) => (
+                  <div key={name} className={`relative min-w-0 h-[138px] p-4 rounded-[24px] flex flex-col ${i === 0 ? lifted : card}`}>
+                    <Folder size={26} fill="currentColor" className={i === 0 ? '' : 'text-[#213A50] dark:text-[#A8CEF0]'} />
+                    <MoreHorizontal size={19} className={`absolute top-[18px] right-[18px] ${i === 0 ? onLifted : muted}`} />
+                    <span className="mt-auto text-[27px] leading-8 font-light">{i === 0 ? 3 : 5}</span>
+                    <span className="truncate text-sm leading-[19px] font-semibold">{name}</span>
+                  </div>
+                ))}
+                <div className="h-[138px] rounded-[24px] border border-dashed border-[#B5A98F] dark:border-[#4B6075] flex flex-col items-center justify-center gap-2 text-sm font-semibold">
+                  <FolderPlus size={22} strokeWidth={1.8} />
+                  New folder
+                </div>
+              </div>
+            </Group>
+            <div className={`h-14 px-4 rounded-[22px] flex items-center gap-3 text-[15px] font-semibold ${card}`}>
+              <Trash2 size={19} strokeWidth={1.8} />
+              <span className="flex-1">Recently Deleted</span>
+              <span className={`text-xs font-normal ${muted}`}>0</span>
+              <ChevronRight size={17} className={muted} />
+            </div>
+          </Page>
+        )}
+
+        {/* The list fades out behind the bar */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-28 pointer-events-none bg-gradient-to-t from-[#EFE7D8] dark:from-[#101720] from-30% to-transparent"
+        />
+        <div className="absolute bottom-3 inset-x-3.5 flex items-center gap-2.5">
+          <div className={`flex-1 min-w-0 flex px-1.5 rounded-full ${card} ${shadow}`}>
+            {sections.map(({ id, label: name, Icon, SolidIcon }) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={tab === id}
+                onClick={() => setTab(id)}
+                className={`flex-auto h-[60px] px-0.5 flex flex-col items-center justify-center gap-0.5 transition-colors touch-manipulation ${
+                  tab === id ? 'text-[#213A50] dark:text-[#A8CEF0]' : muted
+                }`}
+              >
+                <span className="h-7 flex items-center justify-center">
+                  {tab === id ? <SolidIcon size={22} /> : <Icon size={22} strokeWidth={1.9} />}
+                </span>
+                <span className={`text-[11px] leading-none ${tab === id ? 'font-semibold' : 'font-medium'}`}>{name}</span>
+              </button>
+            ))}
           </div>
-          {tabs.slice(2).map(tabButton)}
+          <span
+            className={`w-[60px] h-[60px] shrink-0 rounded-full flex items-center justify-center bg-[#213A50] dark:bg-[#A8CEF0] text-white dark:text-[#101720] ${shadow}`}
+          >
+            <Plus size={26} />
+          </span>
         </div>
       </div>
     </div>

@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import { readFileSync, writeFileSync } from 'node:fs';
 
 // Used if GitHub can't be reached while building
-const KNOWN_RELEASE = 'v0.4.8';
+const KNOWN_RELEASE = 'v0.5.2';
 
 const latestRelease = async (): Promise<string> => {
   try {

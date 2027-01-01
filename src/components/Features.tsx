@@ -86,7 +86,7 @@ export const Features: React.FC = () => {
               Drawing &amp; Whiteboards
             </h3>
             <p className="text-sm text-[#4C627E] dark:text-[#8AA0B4] leading-relaxed">
-              Sketch inside any note with a stylus, finger or mouse. For bigger ideas, open a whiteboard with shapes, arrows and text on an endless canvas.
+              Sketch inside any note with a stylus, finger or mouse. For bigger ideas, open a whiteboard with shapes, arrows and text on an endless canvas. Your boards show up as small pictures, so they are easy to find.
             </p>
           </div>
 
@@ -138,7 +138,7 @@ export const Features: React.FC = () => {
               Checklists &amp; Widgets
             </h3>
             <p className="text-sm text-[#4C627E] dark:text-[#8AA0B4] leading-relaxed">
-              Create distraction-free checklist files where completed tasks auto-sort to the bottom. Add the interactive widget directly to your Android home screen.
+              Tick tasks right from the list, without opening it, and see how much is left. Put a checklist on your Android home screen or Mac desktop as a widget.
             </p>
           </div>
 

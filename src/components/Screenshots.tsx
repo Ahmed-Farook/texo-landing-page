@@ -8,7 +8,7 @@ const shots = [
   },
   {
     name: 'texo-macos-freehand-drawing',
-    alt: 'texō on macOS in Draw mode with a freehand sketch of a tent, pine trees and mountains by a lake, and pen, eraser and select tools in the toolbar',
+    alt: 'texō on macOS in Draw mode, with a freehand sketch of a tent, pine trees and mountains by a lake, and pen, eraser and select tools in the toolbar',
     caption: 'Draw mode, with pen, eraser, select and stylus-only tools.',
   },
 ];
@@ -28,7 +28,7 @@ export const Screenshots: React.FC = () => (
         The real app, on a Mac.
       </h2>
       <p className="text-sm sm:text-base text-[#4C627E] dark:text-[#8AA0B4]">
-        Screenshots of texō v0.4.8 on macOS, with sample notes.
+        Screenshots of texō v0.5.2 on macOS, with sample notes.
       </p>
     </div>
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

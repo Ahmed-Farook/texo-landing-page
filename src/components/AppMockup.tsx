@@ -1,85 +1,113 @@
 import React, { useState } from 'react';
-import { PhoneDemo } from './PhoneDemo';
 import {
+  Bold,
+  Check,
+  CheckSquare,
+  Cloud,
+  Download,
   Folder,
   FolderPlus,
-  Trash2,
-  Pin,
-  Search,
-  PanelLeft,
-  Sun,
-  Moon,
-  Cloud,
-  SquarePen,
-  Check,
+  Heading1,
+  Heading2,
+  Heading3,
+  Highlighter,
+  History,
+  ImagePlus,
+  Italic,
+  Keyboard,
+  LayoutGrid,
+  Link,
   List,
   ListOrdered,
-  ListTodo,
-  Shapes,
-  History,
-  Quote,
-  Code,
-  Minus,
-  Undo2,
-  Redo2,
-  LayoutGrid,
-  Underline,
-  PenTool,
-  Highlighter,
-  Table,
-  Share2,
-  Download,
   Lock,
+  Moon,
+  MoreHorizontal,
+  PanelLeft,
+  Pencil,
+  Redo2,
+  Search,
+  Settings,
+  Share2,
+  SquarePen,
+  Sun,
+  Table,
+  Trash2,
+  Underline,
+  Undo2,
   Upload,
-  Keyboard,
-  ImagePlus,
-  CheckSquare,
 } from 'lucide-react';
+import { PhoneDemo } from './PhoneDemo';
+import { sections } from './appIcons';
 
 interface AppMockupProps {
   isDark?: boolean;
   onToggleTheme?: () => void;
 }
 
-export const AppMockup: React.FC<AppMockupProps> = ({ isDark = false, onToggleTheme }) => {
-  // Interactive checklist state (completed items move to bottom)
-  const [checklist, setChecklist] = useState([
-    {
-      id: '2',
-      text: 'Create a fresh note with New Note (or press Cmd+N / Ctrl+N)',
-      checked: false,
-      hasKeycaps: true,
-    },
-    {
-      id: '3',
-      text: 'Organize your ideas into custom folders in the sidebar',
-      checked: false,
-    },
-    {
-      id: '4',
-      text: 'Sign in to sync seamlessly between macOS, Windows, Android, and Web',
-      checked: false,
-    },
-    {
-      id: '5',
-      text: 'Switch to Pen mode to sketch or draw freehand',
-      checked: false,
-    },
-    { id: '1', text: 'Check off items on your to-do lists', checked: true },
-  ]);
+const muted = 'text-[#4F6275] dark:text-[#9DB0C2]';
+const card = 'bg-[#FDFAF4] dark:bg-[#1B2632]';
+const page = 'bg-[#EFE7D8] dark:bg-[#2A3846]';
+const iconCell = 'w-8 h-8 shrink-0 flex items-center justify-center rounded-full';
+const sideRow = 'h-9 px-3 rounded-[13px] flex items-center gap-2.5 text-[13px]';
 
-  const toggleCheck = (id: string) => {
-    setChecklist((prev) => {
-      const updated = prev.map((item) =>
-        item.id === id ? { ...item, checked: !item.checked } : item
-      );
-      // Auto-sort completed tasks to the bottom of the checklist
-      return [
-        ...updated.filter((i) => !i.checked),
-        ...updated.filter((i) => i.checked),
-      ];
+const key = (name: string) => (
+  <span className="px-1 py-0.5 rounded font-mono text-[11px] bg-[#E8F1F7] dark:bg-[#1E2E3E] text-[#213A50] dark:text-[#7EAAD0]">
+    {name}
+  </span>
+);
+
+const startTasks: { id: string; text: React.ReactNode; isDone: boolean }[] = [
+  {
+    id: 'new',
+    text: (
+      <>
+        Create a fresh note with <strong>New Note</strong> (or press {key('Cmd+N')} / {key('Ctrl+N')})
+      </>
+    ),
+    isDone: false,
+  },
+  { id: 'folders', text: 'Organize your ideas into folders', isDone: false },
+  { id: 'sync', text: 'Sign in to sync between macOS, Windows, Android and the web', isDone: false },
+  { id: 'draw', text: 'Switch to Draw to sketch freehand', isDone: false },
+  { id: 'tick', text: 'Check off items on your to-do lists', isDone: true },
+];
+
+const NoteRow: React.FC<{ title: string; time: string; text: string; isOpen?: boolean }> = ({ title, time, text, isOpen }) => (
+  <div
+    className={`px-3.5 py-2.5 space-y-0.5 border-b last:border-b-0 border-[#E6DCCB] dark:border-[#2A3846] ${
+      isOpen ? 'bg-[#213A50] dark:bg-[#2C4A66] text-white' : ''
+    }`}
+  >
+    <div className="flex items-center justify-between gap-2.5">
+      <p className="min-w-0 truncate text-[13px] leading-[18px] font-semibold">{title}</p>
+      <span className={`shrink-0 text-[11px] ${isOpen ? 'text-[#C3D2DF]' : muted}`}>{time}</span>
+    </div>
+    <p className={`truncate text-xs leading-4 ${isOpen ? 'text-[#C3D2DF]' : muted}`}>{text}</p>
+  </div>
+);
+
+const NoteGroup: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
+  <div className="space-y-2">
+    <p className="px-1 text-xs leading-4 font-semibold">{title}</p>
+    <div className={`rounded-[18px] overflow-hidden ${card}`}>{children}</div>
+  </div>
+);
+
+const Divider = () => <span className="h-4 w-px mx-0.5 shrink-0 bg-[#D6CAB5] dark:bg-[#40546A]" />;
+
+/**
+ * How texō looks on a computer. The theme button and the checklist work; the rest is a picture of the app.
+ * The markup follows the app (TopNavbar, FolderList, NotesList and EditorToolbar), so keep the two alike.
+ */
+export const AppMockup: React.FC<AppMockupProps> = ({ isDark = false, onToggleTheme }) => {
+  const [tasks, setTasks] = useState(startTasks);
+
+  // Done tasks move to the bottom, like in the app
+  const toggle = (id: string) =>
+    setTasks((all) => {
+      const next = all.map((t) => (t.id === id ? { ...t, isDone: !t.isDone } : t));
+      return [...next.filter((t) => !t.isDone), ...next.filter((t) => t.isDone)];
     });
-  };
 
   return (
     <section className="max-w-6xl mx-auto px-3 sm:px-6 pb-16 sm:pb-32">
@@ -87,809 +115,205 @@ export const AppMockup: React.FC<AppMockupProps> = ({ isDark = false, onToggleTh
       <div className="sm:hidden space-y-5">
         <PhoneDemo />
         <p className="text-center text-sm text-[#4C627E] dark:text-[#8AA0B4]">
-          A preview of texō on your phone. Tap the tabs to look around.
+          A preview of texō on your phone. Tap to look around.
         </p>
       </div>
-      <div className="relative hidden sm:block">
-        {/* Mockup Window Container - synchronized with site theme */}
-        <div
-          className={`rounded-2xl sm:rounded-3xl border shadow-xl sm:shadow-2xl overflow-hidden transition-colors duration-300 ${
-            isDark
-              ? 'bg-[#121B24] border-[#223344] text-[#E8EEF3]'
-              : 'bg-[#FAF5EF] border-[#DFD3C0] text-[#1C2B36]'
-          }`}
-        >
-          {/* Top Titlebar */}
-          <div
-            className={`h-11 px-3 sm:px-3.5 border-b flex items-center justify-between transition-colors select-none ${
-              isDark
-                ? 'bg-[#151E28] border-[#223344]'
-                : 'bg-[#F3EDE1] border-[#DFD3C0]'
-            }`}
-          >
-            {/* Left Controls: Traffic lights + Sidebar/View or Mobile Tabs */}
-            <div className="flex items-center space-x-2 sm:space-x-3">
-              {/* macOS Traffic Lights */}
-              <div className="flex items-center space-x-1.5 sm:space-x-2">
-                <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#FF5F56] border border-[#E0443E]" />
-                <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#FFBD2E] border border-[#DEA123]" />
-                <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#27C93F] border border-[#1AAB29]" />
-              </div>
 
-              {/* Desktop Sidebar & View Mode Toggles */}
-              <div className="hidden sm:flex items-center space-x-1.5 pl-1">
-                <button
-                  type="button"
-                  title="Toggle sidebar"
-                  className={`p-1 rounded-md text-xs border transition-colors ${
-                    isDark
-                      ? 'border-[#263747] text-[#8AA0B4] hover:bg-[#1C2733]'
-                      : 'border-[#DFD3C0] text-[#4C627E] hover:bg-[#E5DCCB] bg-[#FAF5EF]'
-                  }`}
-                >
-                  <PanelLeft size={14} />
-                </button>
-
-                <div
-                  className={`flex items-center p-0.5 rounded-md border text-xs ${
-                    isDark
-                      ? 'border-[#263747] bg-[#101822] text-[#8AA0B4]'
-                      : 'border-[#DFD3C0] bg-[#FAF5EF] text-[#4C627E]'
-                  }`}
-                >
-                  <button
-                    type="button"
-                    title="List view"
-                    className={`p-1 rounded ${
-                      isDark ? 'bg-[#223344] text-[#E8EEF3]' : 'bg-[#E5DCCB] text-[#213A50]'
-                    }`}
-                  >
-                    <List size={13} />
-                  </button>
-                  <button
-                    type="button"
-                    title="Gallery view"
-                    className="p-1 rounded hover:opacity-80"
-                  >
-                    <LayoutGrid size={13} />
-                  </button>
-                </div>
-              </div>
+      <div
+        role="group"
+        aria-label="Preview of the texō desktop app"
+        className="hidden sm:block rounded-3xl overflow-hidden border border-[#DFD3C0] dark:border-[#223344] shadow-2xl bg-[#EFE7D8] dark:bg-[#101720] text-[#1C2B36] dark:text-[#E8EEF3] transition-colors duration-300 select-none cursor-default"
+      >
+        {/* Top bar */}
+        <div className="relative h-12 pl-4 pr-3 flex items-center justify-between">
+          <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-2 mr-3">
+              <span className="w-3 h-3 rounded-full bg-[#FF5F56] border border-[#E0443E]" />
+              <span className="w-3 h-3 rounded-full bg-[#FFBD2E] border border-[#DEA123]" />
+              <span className="w-3 h-3 rounded-full bg-[#27C93F] border border-[#1AAB29]" />
             </div>
-
-            {/* Center: Brand Glyph + "texō" */}
-            <div className="flex items-center space-x-1.5 sm:space-x-2">
-              <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center">
-                <img
-                  src={isDark ? '/texo-logo-light.png' : '/texo-logo.png'}
-                  alt="texō"
-                  className="w-3.5 h-3.5 sm:w-4 sm:h-4 object-contain"
-                />
-              </div>
-              <span
-                className={`font-semibold text-xs tracking-tight ${
-                  isDark ? 'text-[#E8EEF3]' : 'text-[#1C2B36]'
-                }`}
-              >
-                texō
+            <span className={`w-9 h-9 rounded-full flex items-center justify-center ${card}`}>
+              <PanelLeft size={18} />
+            </span>
+            <span className={`h-9 px-1 rounded-full hidden md:flex items-center ${card}`}>
+              <span className={`w-8 h-7 rounded-full flex items-center justify-center ${page}`}>
+                <List size={15} />
               </span>
-            </div>
+              <span className={`w-8 h-7 flex items-center justify-center ${muted}`}>
+                <LayoutGrid size={15} />
+              </span>
+            </span>
+          </div>
 
-            {/* Right Controls matching texō app: Import, Export, Share, Lock, Cloud Sync, Theme, New Note */}
-            <div className="flex items-center space-x-1 sm:space-x-1.5">
-              <button
-                type="button"
-                title="Import Notes (.txt, .md, .zip)"
-                className={`p-1 sm:p-1.5 rounded hover:opacity-80 transition-opacity ${
-                  isDark ? 'text-[#8AA0B4]' : 'text-[#5A6D7E]'
-                }`}
-              >
-                <Upload size={16} />
-              </button>
+          <div className="lg:absolute lg:left-1/2 lg:-translate-x-1/2 flex items-center gap-2">
+            <img src={isDark ? '/texo-logo-light.png' : '/texo-logo.png'} alt="" className="w-5 h-5 object-contain" />
+            <span className="font-bold text-sm tracking-tight">texō</span>
+          </div>
 
-              <button
-                type="button"
-                title="Export Note (PDF, Markdown, HTML, TXT)"
-                className={`p-1 sm:p-1.5 rounded hover:opacity-80 transition-opacity ${
-                  isDark ? 'text-[#8AA0B4]' : 'text-[#5A6D7E]'
-                }`}
-              >
-                <Download size={16} />
-              </button>
-
-              <button
-                type="button"
-                title="Share read-only public web link"
-                className={`p-1 sm:p-1.5 rounded hover:opacity-80 transition-opacity ${
-                  isDark ? 'text-[#8AA0B4]' : 'text-[#5A6D7E]'
-                }`}
-              >
-                <Share2 size={16} />
-              </button>
-
-              <button
-                type="button"
-                title="Version history"
-                className={`p-1 sm:p-1.5 rounded hover:opacity-80 transition-opacity ${
-                  isDark ? 'text-[#8AA0B4]' : 'text-[#5A6D7E]'
-                }`}
-              >
-                <History size={16} />
-              </button>
-
-              <button
-                type="button"
-                title="Lock note with password"
-                className={`p-1 sm:p-1.5 rounded hover:opacity-80 transition-opacity ${
-                  isDark ? 'text-[#8AA0B4]' : 'text-[#5A6D7E]'
-                }`}
-              >
-                <Lock size={16} />
-              </button>
-
-              <div
-                title="Cloud Sync Active (E2EE) • Status: Synced"
-                className={`flex items-center space-x-1 p-1 sm:p-1.5 rounded cursor-default ${
-                  isDark ? 'text-emerald-400' : 'text-emerald-600'
-                }`}
-              >
-                <Cloud size={16} />
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
-              </div>
-
+          <div className="flex items-center gap-1.5">
+            <div className={`h-9 px-0.5 rounded-full flex items-center ${card} ${muted}`}>
+              {[Upload, Download, Share2, History, Lock].map((Icon, i) => (
+                <span key={i} className={`${iconCell} ${i < 2 ? 'hidden lg:flex' : ''}`}>
+                  <Icon size={17} />
+                </span>
+              ))}
+              <span className={`relative ${iconCell}`}>
+                <Cloud size={17} />
+                <span className="absolute bottom-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              </span>
               <button
                 type="button"
                 onClick={onToggleTheme}
                 title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-                className="p-1 sm:p-1.5 rounded hover:opacity-80 transition-opacity"
+                aria-label={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+                className={`${iconCell} hover:bg-[#EFE7D8] dark:hover:bg-[#2A3846] hover:text-[#1C2B36] dark:hover:text-[#E8EEF3] transition-colors`}
               >
-                {isDark ? (
-                  <Sun size={16} className="text-amber-400" />
-                ) : (
-                  <Moon size={16} className="text-[#5A6D7E]" />
-                )}
+                {isDark ? <Sun size={17} /> : <Moon size={17} />}
               </button>
-
-              <div className={`h-4 w-px mx-1 ${isDark ? 'bg-[#263747]' : 'bg-[#DFD3C0]'}`} />
-
-              {/* New Note Button */}
-              <button
-                type="button"
-                title="New Note (Cmd/Ctrl + N)"
-                className={`inline-flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold text-white shadow-xs transition-opacity ${
-                  isDark
-                    ? 'bg-[#253D56] hover:bg-[#2C4A68]'
-                    : 'bg-[#213A50] hover:bg-[#1B2C40]'
-                }`}
-              >
-                <SquarePen size={14} />
-                <span>New Note</span>
-              </button>
+              <span className={iconCell}>
+                <Settings size={17} />
+              </span>
             </div>
+            <span className="h-9 px-4 rounded-full flex items-center gap-1.5 text-[13px] font-semibold whitespace-nowrap bg-[#213A50] dark:bg-[#A8CEF0] text-white dark:text-[#101720]">
+              <SquarePen size={15} />
+              New Note
+            </span>
           </div>
+        </div>
 
-          {/* Three-pane App Body */}
-          <div className="grid grid-cols-12 min-h-[460px] sm:min-h-[540px]">
-            {/* Pane 1: Left Sidebar (Desktop only) */}
-            <div
-              className={`hidden md:flex md:col-span-3 flex-col justify-between p-3 border-r transition-colors select-none text-xs ${
-                isDark
-                  ? 'bg-[#0F1822] border-[#223344]'
-                  : 'bg-[#F0E7D8] border-[#DFD3C0]'
-              }`}
-            >
-              <div className="space-y-4">
-                {/* LIBRARY section */}
-                <div>
-                  <div
-                    className={`px-2 pb-1 text-[10px] font-semibold tracking-wider uppercase ${
-                      isDark ? 'text-[#6E8092]' : 'text-[#8A9BA8]'
-                    }`}
-                  >
-                    Library
-                  </div>
-                  <div className="space-y-0.5">
-                    {/* Active Notes Folder with count: 1 */}
-                    <div
-                      className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-md font-medium text-xs shadow-xs text-white ${
-                        isDark ? 'bg-[#24374A]' : 'bg-[#213A50]'
-                      }`}
-                    >
-                      <div className="flex items-center space-x-2 truncate">
-                        <Folder size={14} className="text-white shrink-0" />
-                        <span className="truncate">Notes</span>
-                      </div>
-                      <span className="text-[11px] font-mono text-white/80">1</span>
-                    </div>
-
-                    {/* Dedicated Checklists Folder */}
-                    <div
-                      className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs transition-colors ${
-                        isDark
-                          ? 'text-[#CBD8E3] hover:bg-[#16222E]'
-                          : 'text-[#2B3E4F] hover:bg-[#E5DCCB]'
-                      }`}
-                    >
-                      <div className="flex items-center space-x-2 truncate">
-                        <ListTodo
-                          size={14}
-                          className={isDark ? 'text-[#6E8092]' : 'text-[#5A6D7E]'}
-                        />
-                        <span className="truncate">Checklists</span>
-                      </div>
-                      <span
-                        className={`text-[11px] font-mono ${
-                          isDark ? 'text-[#6E8092]' : 'text-[#8A9BA8]'
-                        }`}
-                      >
-                        0
-                      </span>
-                    </div>
-
-                    {/* Whiteboards */}
-                    <div
-                      className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs transition-colors ${
-                        isDark
-                          ? 'text-[#CBD8E3] hover:bg-[#16222E]'
-                          : 'text-[#2B3E4F] hover:bg-[#E5DCCB]'
-                      }`}
-                    >
-                      <div className="flex items-center space-x-2 truncate">
-                        <Shapes
-                          size={14}
-                          className={isDark ? 'text-[#6E8092]' : 'text-[#5A6D7E]'}
-                        />
-                        <span className="truncate">Whiteboards</span>
-                      </div>
-                      <span
-                        className={`text-[11px] font-mono ${
-                          isDark ? 'text-[#6E8092]' : 'text-[#8A9BA8]'
-                        }`}
-                      >
-                        0
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* FOLDERS section */}
-                <div>
-                  <div className="flex items-center justify-between px-2 pb-1">
-                    <span
-                      className={`text-[10px] font-semibold tracking-wider uppercase ${
-                        isDark ? 'text-[#6E8092]' : 'text-[#8A9BA8]'
-                      }`}
-                    >
-                      Folders
+        <div className="flex h-[600px]">
+          {/* Sections and folders */}
+          <div className="hidden lg:flex w-52 shrink-0 flex-col justify-between px-3 py-2">
+            <div className="space-y-5">
+              <div className="space-y-0.5">
+                {sections.slice(0, 3).map(({ id, label, Icon, SolidIcon }, i) => (
+                  <div key={id} className={`${sideRow} ${i === 0 ? `${card} font-semibold` : ''}`}>
+                    <span className={i === 0 ? 'text-[#213A50] dark:text-[#A8CEF0]' : muted}>
+                      {i === 0 ? <SolidIcon size={17} /> : <Icon size={17} strokeWidth={1.9} />}
                     </span>
-                    <button
-                      type="button"
-                      title="New Folder"
-                      className={`p-0.5 rounded hover:opacity-80 ${
-                        isDark ? 'text-[#6E8092]' : 'text-[#8A9BA8]'
-                      }`}
-                    >
-                      <FolderPlus size={13} />
-                    </button>
+                    <span className="flex-1">{label}</span>
+                    <span className={`text-xs font-normal ${muted}`}>{[5, 3, 2][i]}</span>
                   </div>
-
-                  <div className="space-y-0.5">
-                    {/* Work & Projects (0) */}
-                    <div
-                      className={`flex items-center justify-between px-2.5 py-1.5 rounded-md transition-colors ${
-                        isDark
-                          ? 'text-[#CBD8E3] hover:bg-[#16222E]'
-                          : 'text-[#2B3E4F] hover:bg-[#E5DCCB]'
-                      }`}
-                    >
-                      <div className="flex items-center space-x-2 truncate">
-                        <Folder
-                          size={14}
-                          className={isDark ? 'text-[#6E8092]' : 'text-[#5A6D7E]'}
-                        />
-                        <span className="truncate">Work &amp; Projects</span>
-                      </div>
-                      <span
-                        className={`text-[11px] font-mono ${
-                          isDark ? 'text-[#6E8092]' : 'text-[#8A9BA8]'
-                        }`}
-                      >
-                        0
-                      </span>
-                    </div>
-
-                    {/* Personal & Ideas (0) */}
-                    <div
-                      className={`flex items-center justify-between px-2.5 py-1.5 rounded-md transition-colors ${
-                        isDark
-                          ? 'text-[#CBD8E3] hover:bg-[#16222E]'
-                          : 'text-[#2B3E4F] hover:bg-[#E5DCCB]'
-                      }`}
-                    >
-                      <div className="flex items-center space-x-2 truncate">
-                        <Folder
-                          size={14}
-                          className={isDark ? 'text-[#6E8092]' : 'text-[#5A6D7E]'}
-                        />
-                        <span className="truncate">Personal &amp; Ideas</span>
-                      </div>
-                      <span
-                        className={`text-[11px] font-mono ${
-                          isDark ? 'text-[#6E8092]' : 'text-[#8A9BA8]'
-                        }`}
-                      >
-                        0
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Recently Deleted (0) */}
-                <div className="pt-2">
-                  <div
-                    className={`flex items-center justify-between px-2.5 py-1.5 rounded-md transition-colors ${
-                      isDark
-                        ? 'text-[#CBD8E3] hover:bg-[#16222E]'
-                        : 'text-[#2B3E4F] hover:bg-[#E5DCCB]'
-                    }`}
-                  >
-                    <div className="flex items-center space-x-2 truncate">
-                      <Trash2
-                        size={14}
-                        className={isDark ? 'text-[#6E8092]' : 'text-[#5A6D7E]'}
-                      />
-                      <span className="truncate">Recently Deleted</span>
-                    </div>
-                    <span
-                      className={`text-[11px] font-mono ${
-                        isDark ? 'text-[#6E8092]' : 'text-[#8A9BA8]'
-                      }`}
-                    >
-                      0
-                    </span>
-                  </div>
-                </div>
+                ))}
               </div>
-
-              <div />
-            </div>
-
-            {/* Pane 2: Middle Pane (Notes List - ONLY ONE NOTE) */}
-            <div
-              className={`flex col-span-5 md:col-span-4 border-r flex-col transition-colors select-none ${
-                isDark
-                  ? 'bg-[#16202A] border-[#223344]'
-                  : 'bg-[#F6EFE4] border-[#DFD3C0]'
-              }`}
-            >
-              {/* Header: Note count: 1 note & Select button */}
-              <div
-                className={`px-3.5 py-2 flex items-center justify-between border-b ${
-                  isDark
-                    ? 'bg-[#141E28] border-[#223344]'
-                    : 'bg-[#EFE7D8] border-[#DFD3C0]'
-                }`}
-              >
-                <span
-                  className={`text-xs font-medium ${
-                    isDark ? 'text-[#8AA0B4]' : 'text-[#6E7E8E]'
-                  }`}
-                >
-                  1 note
-                </span>
-                <button
-                  type="button"
-                  className={`text-xs font-semibold ${
-                    isDark ? 'text-[#7EAAD0]' : 'text-[#213A50]'
-                  }`}
-                >
-                  Select
-                </button>
-              </div>
-
-              {/* Search Bar */}
-              <div
-                className={`p-2.5 border-b ${
-                  isDark ? 'border-[#223344]' : 'border-[#DFD3C0]'
-                }`}
-              >
-                <div
-                  className={`flex items-center w-full px-2.5 py-1.5 rounded-lg border text-xs ${
-                    isDark
-                      ? 'bg-[#1C2733] border-[#263747] text-[#8AA0B4]'
-                      : 'bg-[#EEE9E3] border-[#DFD3C0] text-[#6E7E8E]'
-                  }`}
-                >
-                  <Search size={13} className="text-neutral-400 mr-2 shrink-0" />
-                  <span className="text-neutral-400">Search all notes...</span>
+              <div>
+                <div className={`pl-3 pr-2 pb-1.5 flex items-center justify-between ${muted}`}>
+                  <span className="text-xs font-semibold text-[#1C2B36] dark:text-[#E8EEF3]">Folders</span>
+                  <FolderPlus size={15} />
                 </div>
-              </div>
-
-              {/* Pinned section with the ONLY single note card */}
-              <div className="p-2 space-y-2">
-                <div
-                  className={`px-2 text-[10px] font-semibold uppercase tracking-wider ${
-                    isDark ? 'text-[#6E8092]' : 'text-[#8A9BA8]'
-                  }`}
-                >
-                  Pinned
-                </div>
-
-                {/* The single pinned note card */}
-                <div
-                  className={`p-3 rounded-xl border text-white shadow-xs ${
-                    isDark
-                      ? 'bg-[#233853] border-[#2F4A6E]'
-                      : 'bg-[#213A50] border-[#1B2F42]'
-                  }`}
-                >
-                  <div className="flex items-center justify-between mb-1">
-                    <p className="font-semibold text-xs text-white truncate pr-2">
-                      Welcome to texō
-                    </p>
-                    <Pin size={15} className="fill-white text-white shrink-0" />
-                  </div>
-                  <p className="text-[11px] text-white/75 truncate leading-relaxed">
-                    10:24 PM We&apos;re so glad you&apos;re here! This is ...
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Pane 3: Right Editor Pane */}
-            <div
-              className={`flex col-span-7 md:col-span-5 flex-col justify-between transition-colors overflow-hidden ${
-                isDark ? 'bg-[#121B24]' : 'bg-[#FAF5EF]'
-              }`}
-            >
-              {/* Secondary Editor Formatting Toolbar */}
-              <div
-                className={`px-3 py-1.5 border-b flex items-center space-x-1.5 text-xs select-none sticky top-0 z-10 overflow-x-auto no-scrollbar touch-pan-x whitespace-nowrap ${
-                  isDark
-                    ? 'bg-[#151E28] border-[#223344]'
-                    : 'bg-[#F3EDE1] border-[#DFD3C0]'
-                }`}
-              >
-                {/* 1. Mode Switch: Type vs Draw */}
-                <div
-                  className={`flex items-center p-0.5 rounded-lg border text-xs shrink-0 ${
-                    isDark
-                      ? 'border-[#263747] bg-[#101822]'
-                      : 'border-[#DFD3C0] bg-[#FAF5EF]'
-                  }`}
-                >
-                  <button
-                    type="button"
-                    title="Type Mode"
-                    className={`flex items-center space-x-1 px-2 py-0.5 rounded font-semibold text-xs ${
-                      isDark ? 'bg-[#25394C] text-[#E8EEF3]' : 'bg-[#E5DCCB] text-[#213A50]'
-                    }`}
-                  >
-                    <Keyboard size={13} />
-                    <span>Type</span>
-                  </button>
-                  <button
-                    type="button"
-                    title="Draw Mode (Stylus & Canvas)"
-                    className={`flex items-center space-x-1 px-2 py-0.5 rounded font-semibold text-xs hover:opacity-80 ${
-                      isDark ? 'text-[#8AA0B4]' : 'text-[#5A6D7E]'
-                    }`}
-                  >
-                    <PenTool size={13} />
-                    <span>Draw</span>
-                  </button>
-                </div>
-
-                <div
-                  className={`h-3.5 w-px mx-0.5 shrink-0 ${
-                    isDark ? 'bg-[#263747]' : 'bg-[#DFD3C0]'
-                  }`}
-                />
-
-                {/* 2. Undo & Redo (Positioned right after Type & Draw) */}
-                <Undo2
-                  size={14}
-                  className={`shrink-0 cursor-pointer hover:opacity-80 ${
-                    isDark ? 'text-[#8AA0B4]' : 'text-[#5A6D7E]'
-                  }`}
-                />
-                <Redo2
-                  size={14}
-                  className={`shrink-0 cursor-pointer hover:opacity-80 ${
-                    isDark ? 'text-[#8AA0B4]' : 'text-[#5A6D7E]'
-                  }`}
-                />
-
-                <div
-                  className={`h-3.5 w-px mx-0.5 shrink-0 ${
-                    isDark ? 'bg-[#263747]' : 'bg-[#DFD3C0]'
-                  }`}
-                />
-
-                {/* 3. Headings: H1, H2, H3 */}
-                <span
-                  className={`font-semibold text-xs px-1 shrink-0 cursor-pointer hover:opacity-80 ${
-                    isDark ? 'text-[#8AA0B4]' : 'text-[#5A6D7E]'
-                  }`}
-                >
-                  H<sub className="text-[9px]">1</sub>
-                </span>
-                <span
-                  className={`font-semibold text-xs px-1 shrink-0 cursor-pointer hover:opacity-80 ${
-                    isDark ? 'text-[#8AA0B4]' : 'text-[#5A6D7E]'
-                  }`}
-                >
-                  H<sub className="text-[9px]">2</sub>
-                </span>
-                <span
-                  className={`font-semibold text-xs px-1 shrink-0 cursor-pointer hover:opacity-80 ${
-                    isDark ? 'text-[#8AA0B4]' : 'text-[#5A6D7E]'
-                  }`}
-                >
-                  H<sub className="text-[9px]">3</sub>
-                </span>
-
-                <div
-                  className={`h-3.5 w-px mx-0.5 shrink-0 ${
-                    isDark ? 'bg-[#263747]' : 'bg-[#DFD3C0]'
-                  }`}
-                />
-
-                {/* 4. Text Styles: B, I, U, S, Highlighter */}
-                <span
-                  className={`font-bold text-xs px-1 shrink-0 cursor-pointer hover:opacity-80 ${
-                    isDark ? 'text-[#8AA0B4]' : 'text-[#5A6D7E]'
-                  }`}
-                >
-                  B
-                </span>
-                <span
-                  className={`italic font-serif text-xs px-1 shrink-0 cursor-pointer hover:opacity-80 ${
-                    isDark ? 'text-[#8AA0B4]' : 'text-[#5A6D7E]'
-                  }`}
-                >
-                  I
-                </span>
-                <Underline
-                  size={14}
-                  className={`shrink-0 cursor-pointer hover:opacity-80 ${
-                    isDark ? 'text-[#8AA0B4]' : 'text-[#5A6D7E]'
-                  }`}
-                />
-                <span
-                  className={`line-through text-xs px-1 shrink-0 cursor-pointer hover:opacity-80 ${
-                    isDark ? 'text-[#8AA0B4]' : 'text-[#5A6D7E]'
-                  }`}
-                >
-                  S
-                </span>
-                <Highlighter
-                  size={14}
-                  className={`shrink-0 cursor-pointer hover:opacity-80 ${
-                    isDark ? 'text-[#8AA0B4]' : 'text-[#5A6D7E]'
-                  }`}
-                />
-
-                <div
-                  className={`h-3.5 w-px mx-0.5 shrink-0 ${
-                    isDark ? 'bg-[#263747]' : 'bg-[#DFD3C0]'
-                  }`}
-                />
-
-                {/* 5. Lists: Checklist, Bullet List, Numbered List */}
-                <CheckSquare
-                  size={14}
-                  className={`shrink-0 cursor-pointer hover:opacity-80 ${
-                    isDark ? 'text-[#8AA0B4]' : 'text-[#5A6D7E]'
-                  }`}
-                />
-                <List
-                  size={14}
-                  className={`shrink-0 cursor-pointer hover:opacity-80 ${
-                    isDark ? 'text-[#8AA0B4]' : 'text-[#5A6D7E]'
-                  }`}
-                />
-                <ListOrdered
-                  size={14}
-                  className={`shrink-0 cursor-pointer hover:opacity-80 ${
-                    isDark ? 'text-[#8AA0B4]' : 'text-[#5A6D7E]'
-                  }`}
-                />
-
-                <div
-                  className={`h-3.5 w-px mx-0.5 shrink-0 ${
-                    isDark ? 'bg-[#263747]' : 'bg-[#DFD3C0]'
-                  }`}
-                />
-
-                {/* 6. Quotes, Code, Divider */}
-                <Quote
-                  size={13}
-                  className={`shrink-0 cursor-pointer hover:opacity-80 ${
-                    isDark ? 'text-[#8AA0B4]' : 'text-[#5A6D7E]'
-                  }`}
-                />
-                <Code
-                  size={14}
-                  className={`shrink-0 cursor-pointer hover:opacity-80 ${
-                    isDark ? 'text-[#8AA0B4]' : 'text-[#5A6D7E]'
-                  }`}
-                />
-                <Minus
-                  size={14}
-                  className={`shrink-0 cursor-pointer hover:opacity-80 ${
-                    isDark ? 'text-[#8AA0B4]' : 'text-[#5A6D7E]'
-                  }`}
-                />
-
-                <div
-                  className={`h-3.5 w-px mx-0.5 shrink-0 ${
-                    isDark ? 'bg-[#263747]' : 'bg-[#DFD3C0]'
-                  }`}
-                />
-
-                {/* 7. Photo & Table with labels */}
-                <div
-                  className={`flex items-center space-x-1 px-1 shrink-0 cursor-pointer hover:opacity-80 text-xs ${
-                    isDark ? 'text-[#8AA0B4]' : 'text-[#5A6D7E]'
-                  }`}
-                >
-                  <ImagePlus size={14} />
-                  <span>Photo</span>
-                </div>
-                <div
-                  className={`flex items-center space-x-1 px-1 shrink-0 cursor-pointer hover:opacity-80 text-xs ${
-                    isDark ? 'text-[#8AA0B4]' : 'text-[#5A6D7E]'
-                  }`}
-                >
-                  <Table size={14} />
-                  <span>Table</span>
-                </div>
-              </div>
-
-              {/* Note Content Area */}
-              <div className="p-4 sm:p-7 space-y-3.5 sm:space-y-4 overflow-y-auto">
-                {/* Centered Date header */}
-                <div className="text-center pt-0.5 pb-1">
-                  <span
-                    className={`text-[10px] sm:text-[11px] font-medium ${
-                      isDark ? 'text-[#6E8092]' : 'text-[#8A9BA8]'
-                    }`}
-                  >
-                    November 7, 2026 at 10:24 PM
-                  </span>
-                </div>
-
-                {/* Title */}
-                <p
-                  className={`text-xl sm:text-2xl md:text-3xl font-bold tracking-tight ${
-                    isDark ? 'text-[#E8EEF3]' : 'text-[#1C2B36]'
-                  }`}
-                >
-                  Welcome to texō 👋
-                </p>
-
-                {/* Paragraph 1 */}
-                <p
-                  className={`text-xs sm:text-sm leading-relaxed ${
-                    isDark ? 'text-[#A0B2C4]' : 'text-[#3B4D5D]'
-                  }`}
-                >
-                  We&apos;re so glad you&apos;re here! This is your clean, distraction-free space for
-                  capturing quick thoughts, daily to-dos, and big ideas.
-                </p>
-
-                {/* Paragraph 2 */}
-                <p
-                  className={`text-xs sm:text-sm leading-relaxed ${
-                    isDark ? 'text-[#A0B2C4]' : 'text-[#3B4D5D]'
-                  }`}
-                >
-                  Everything you write is saved automatically to your device with{' '}
-                  <strong className={isDark ? 'text-[#E8EEF3]' : 'text-[#1C2B36]'}>
-                    0ms local speed
-                  </strong>
-                  , works completely offline, and can be synced across all your devices with{' '}
-                  <strong className={isDark ? 'text-[#E8EEF3]' : 'text-[#1C2B36]'}>
-                    on-device encryption
-                  </strong>
-                  .
-                </p>
-
-                {/* Subtitle with Sparkles */}
-                <div className="flex items-center justify-between gap-2 pt-1">
-                  <p
-                    className={`text-xs sm:text-sm font-bold ${
-                      isDark ? 'text-[#E8EEF3]' : 'text-[#1C2B36]'
-                    }`}
-                  >
-                    ✨ A few things to try:
-                  </p>
-                </div>
-
-                {/* Interactive Checklists */}
-                <div className="space-y-3 pt-0.5 select-none">
-                  {checklist.map((item) => (
-                    <div
-                      key={item.id}
-                      onClick={() => toggleCheck(item.id)}
-                      className="flex items-start space-x-3 text-xs sm:text-sm cursor-pointer group"
-                    >
-                      {/* Checkbox circle: perfect 16px circle optically aligned with the first line of text */}
-                      <div
-                        className={`shrink-0 w-4 h-4 rounded-full aspect-square mt-[3px] flex items-center justify-center transition-all ${
-                          item.checked
-                            ? isDark
-                              ? 'bg-[#2E4B6E] text-white border border-[#2E4B6E]'
-                              : 'bg-[#213A50] text-white border border-[#213A50]'
-                            : isDark
-                              ? 'border border-[#4C627E] bg-transparent group-hover:border-[#7EAAD0]'
-                              : 'border border-[#9AA9B5] bg-transparent group-hover:border-[#213A50]'
-                        }`}
-                        style={{ minWidth: '16px', minHeight: '16px', width: '16px', height: '16px' }}
-                      >
-                        {item.checked && <Check size={10} strokeWidth={3} className="shrink-0" />}
-                      </div>
-
-                      {/* Checkbox label */}
-                      <div
-                        className={`leading-5 sm:leading-6 transition-colors flex-1 ${
-                          item.checked
-                            ? isDark
-                              ? 'line-through text-[#6E8092]'
-                              : 'line-through text-[#8A9BA8]'
-                            : isDark
-                              ? 'text-[#E8EEF3]'
-                              : 'text-[#1C2B36]'
-                        }`}
-                      >
-                        {item.hasKeycaps ? (
-                          <span>
-                            Create a fresh note with <strong>New Note</strong> (or press{' '}
-                            <span
-                              className={`px-1 py-0.5 rounded font-mono text-[10px] ${
-                                isDark
-                                  ? 'bg-[#1E2E3E] text-[#7EAAD0]'
-                                  : 'bg-[#E8F1F7] text-[#213A50]'
-                              }`}
-                            >
-                              Cmd+N
-                            </span>{' '}
-                            /{' '}
-                            <span
-                              className={`px-1 py-0.5 rounded font-mono text-[10px] ${
-                                isDark
-                                  ? 'bg-[#1E2E3E] text-[#7EAAD0]'
-                                  : 'bg-[#E8F1F7] text-[#213A50]'
-                              }`}
-                            >
-                              Ctrl+N
-                            </span>
-                            )
-                          </span>
-                        ) : (
-                          item.text
-                        )}
-                      </div>
+                <div className="space-y-0.5">
+                  {['Work & Projects', 'Personal & Ideas'].map((name, i) => (
+                    <div key={name} className={sideRow}>
+                      <Folder size={17} strokeWidth={1.9} className={muted} />
+                      <span className="flex-1 truncate">{name}</span>
+                      <span className={`text-xs ${muted}`}>{[3, 5][i]}</span>
                     </div>
                   ))}
                 </div>
-
-                {/* Blockquote with vertical line */}
-                <div
-                  className={`border-l-[3px] pl-3 sm:pl-3.5 my-4 sm:my-6 italic text-xs sm:text-sm leading-relaxed ${
-                    isDark
-                      ? 'border-[#3F586E] text-[#8AA0B4]'
-                      : 'border-[#213A50] text-[#4C627E]'
-                  }`}
-                >
-                  &ldquo;Simplicity is the ultimate sophistication.&rdquo; &mdash; Make yourself at
-                  home and happy writing! 💛
-                </div>
               </div>
+              <div className={sideRow}>
+                <Trash2 size={17} strokeWidth={1.9} className={muted} />
+                <span className="flex-1">Recently Deleted</span>
+                <span className={`text-xs ${muted}`}>0</span>
+              </div>
+            </div>
+          </div>
 
-              {/* Bottom spacing */}
-              <div className="pb-3" />
+          {/* Notes list */}
+          <div className="hidden md:flex w-[250px] lg:w-[264px] shrink-0 flex-col px-3">
+            <div className="px-1 pt-1.5 flex items-start justify-between">
+              <div className="text-[25px] leading-[30px] tracking-[-0.02em]">
+                <p>Notes</p>
+                <p className="font-light text-[#6E7B88] dark:text-[#8195A8]">3 edited today</p>
+              </div>
+              <span className={`text-xs leading-[30px] font-medium ${muted}`}>Select</span>
+            </div>
+            <div className={`mt-3.5 mb-3 h-9 px-3 rounded-full flex items-center gap-2 text-[13px] ${card} ${muted}`}>
+              <Search size={15} />
+              Search all notes...
+            </div>
+            <div className="space-y-4">
+              <NoteGroup title="Pinned">
+                <NoteRow isOpen title="Welcome to texō 👋" time="10:24 AM" text="Everything you write is saved…" />
+              </NoteGroup>
+              <NoteGroup title="Today">
+                <NoteRow title="Kitchen layout" time="9:48 AM" text="Sink under the window" />
+                <NoteRow title="Monday meeting" time="9:10 AM" text="Show the new sketches…" />
+              </NoteGroup>
+              <NoteGroup title="Yesterday">
+                <NoteRow title="Reading list" time="Yesterday" text="Books to pick up from the…" />
+                <NoteRow title="Lemon pasta" time="Yesterday" text="Zest first, then the butter" />
+              </NoteGroup>
+            </div>
+          </div>
+
+          {/* The open note */}
+          <div className={`flex-1 min-w-0 m-3 mt-0 max-md:ml-3 md:ml-0 rounded-[26px] overflow-hidden flex flex-col ${card}`}>
+            <div className={`mt-3 mx-3 self-center h-11 px-1.5 rounded-full flex items-center max-w-[calc(100%-24px)] ${page} ${muted}`}>
+              <span className="p-0.5 mr-0.5 rounded-full flex items-center bg-[#E2D8C6] dark:bg-[#1B2632]">
+                <span className="h-7 px-2.5 rounded-full flex items-center gap-1 text-xs font-semibold bg-[#FDFAF4] dark:bg-[#2C4A66] text-[#1C2B36] dark:text-white">
+                  <Keyboard size={14} />
+                  Type
+                </span>
+                <span className="h-7 px-2.5 flex items-center">
+                  <Pencil size={14} />
+                </span>
+              </span>
+              <Divider />
+              {[Undo2, Redo2].map((Icon, i) => (
+                <span key={i} className={`w-[29px] h-8 flex items-center justify-center ${i ? 'opacity-40' : ''}`}>
+                  <Icon size={16} />
+                </span>
+              ))}
+              <Divider />
+              {[Heading1, Heading2, Heading3, Bold, Italic, Underline, Highlighter, Link, CheckSquare, List, ListOrdered, ImagePlus, Table].map(
+                (Icon, i) => (
+                  <span
+                    key={i}
+                    className={`w-[29px] h-8 items-center justify-center ${[2, 5, 7, 10].includes(i) ? 'hidden lg:flex' : i > 10 ? 'hidden min-[1120px]:flex' : 'flex'}`}
+                  >
+                    <Icon size={16} />
+                  </span>
+                )
+              )}
+              <Divider />
+              <span className="w-[29px] h-8 flex items-center justify-center">
+                <MoreHorizontal size={16} />
+              </span>
+            </div>
+
+            <div className="flex-1 min-h-0 px-7 lg:px-10 pt-6">
+              <p className={`text-[13px] ${muted}`}>Edited today, 10:24 AM</p>
+              <p className="mt-4 text-[32px] leading-10">Welcome to texō 👋</p>
+              <p className="mt-7 text-[15px] leading-relaxed">
+                Everything you write is saved on your device first, so it works without the internet. Try ticking a few of these:
+              </p>
+              <div className="mt-4 space-y-1">
+                {tasks.map((task) => (
+                  <button
+                    key={task.id}
+                    type="button"
+                    role="checkbox"
+                    aria-checked={task.isDone}
+                    onClick={() => toggle(task.id)}
+                    className="w-full py-1.5 flex items-start gap-3 text-left text-[15px] leading-6"
+                  >
+                    <span
+                      className={`mt-[3px] w-[18px] h-[18px] shrink-0 rounded-full border-[1.5px] flex items-center justify-center ${
+                        task.isDone
+                          ? 'bg-[#213A50] border-[#213A50] dark:bg-[#A8CEF0] dark:border-[#A8CEF0] text-white dark:text-[#101720]'
+                          : 'border-[#A8997F] dark:border-[#5E758B]'
+                      }`}
+                    >
+                      {task.isDone && <Check size={11} strokeWidth={3.5} />}
+                    </span>
+                    <span className={task.isDone ? 'line-through text-[#6E7B88] dark:text-[#8195A8]' : ''}>{task.text}</span>
+                  </button>
+                ))}
+              </div>
+              <p className="mt-6 pl-4 border-l-[3px] border-[#213A50] dark:border-[#4B708B] italic text-[15px] leading-relaxed text-[#395060] dark:text-[#9CB3C9]">
+                &ldquo;Simplicity is the ultimate sophistication.&rdquo;
+              </p>
             </div>
           </div>
         </div>
